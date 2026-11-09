@@ -28,9 +28,14 @@ def main() -> int:
     parser.add_argument("--out", default="experiments/results/error-analysis.md")
     args = parser.parse_args()
     pred = pd.read_csv(args.predictions)
-    instances = pd.read_parquet(f"data/clean/{args.dataset}_anomaly_instances.parquet").set_index("instance")
+    anomaly_instances = pd.read_parquet(
+        f"data/clean/{args.dataset}_anomaly_instances.parquet"
+    ).set_index("instance")
+    benign_instances = pd.read_parquet(
+        f"data/clean/{args.dataset}_benign_instances.parquet"
+    ).set_index("instance")
     anomaly = pred[pred["split"] == "anomaly"].copy()
-    anomaly["root"] = anomaly["instance"].map(lambda i: climb(instances, i))
+    anomaly["root"] = anomaly["instance"].map(lambda i: climb(anomaly_instances, i))
     methods = ["provdetector", "rule", "whitelist", "anomaly_score"]
     lines = [f"# Error analysis — {Path(args.predictions).stem}\n"]
     lines.append("\n## Chain-level recall (at least one malicious process in the spawn chain)\n")
@@ -47,7 +52,7 @@ def main() -> int:
         flagged = benign[benign[method] == 1]
         lines.append(f"- **{method}**: {len(flagged)}/{len(benign)} benign instances flagged")
         if len(flagged):
-            names = instances.reindex(flagged["instance"]).dropna()
+            names = benign_instances.reindex(flagged["instance"]).dropna()
             if len(names):
                 common = Counter(names["name"]).most_common(8)
                 lines.append(f"  - top process names: {common}")
@@ -58,7 +63,7 @@ def main() -> int:
         missed = positives[positives[method] == 0]
         lines.append(f"- **{method}**: {len(missed)}/{len(positives)} missed")
         if len(missed):
-            names = instances.reindex(missed["instance"]).dropna()
+            names = anomaly_instances.reindex(missed["instance"]).dropna()
             if len(names):
                 lines.append(f"  - names: {Counter(names['name']).most_common(8)}")
 

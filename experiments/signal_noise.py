@@ -67,9 +67,9 @@ def main() -> int:
     split = _split(train_ids, np.random.default_rng(SEED), 0.7, 0.15)
     db = FrequencyDB.build(benign_trace, split["train"])
 
-    with (CACHE / f"WS12_WS12_k20_L5_seed{SEED}_benign.pkl").open("rb") as handle:
+    with (CACHE / f"WS12_WS12_k20_L5_rare_lof_random_noise0_seed{SEED}_benign.pkl").open("rb") as handle:
         benign_paths = pickle.load(handle)
-    with (CACHE / f"WS12_WS12_k20_L5_seed{SEED}_anomaly.pkl").open("rb") as handle:
+    with (CACHE / f"WS12_WS12_k20_L5_rare_lof_random_noise0_seed{SEED}_anomaly.pkl").open("rb") as handle:
         anomaly_paths = pickle.load(handle)
 
     benign_ids = [i for i in benign_paths if benign_paths[i]]

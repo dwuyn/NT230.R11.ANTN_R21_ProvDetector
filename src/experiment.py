@@ -165,6 +165,8 @@ def run(
     noise: float = 0.0,
 ) -> dict:
     started = time.perf_counter()
+    timings: dict[str, float] = {}
+    phase = started
     data_dir = Path(config["paths"]["clean"])
     train_trace = Trace.load(data_dir, train_dataset, Scenario.BENIGN)
     test_benign = Trace.load(data_dir, test_dataset, Scenario.BENIGN)
@@ -180,7 +182,11 @@ def run(
         rng.shuffle(benign_test_ids)
 
     anomaly_ids = [i for i in test_anomaly.instance_ids if len(test_anomaly.own_events(i).get("ts", []))]
+    timings["load_traces"] = time.perf_counter() - phase
+    phase = time.perf_counter()
     db = FrequencyDB.build(train_trace, split["train"])
+    timings["frequency_db"] = time.perf_counter() - phase
+    phase = time.perf_counter()
 
     tag = f"{train_dataset}_{test_dataset}_k{k}_L{max_len}_{path_mode}_{detector_kind}_{split_mode}_noise{int(noise*100)}_seed{seed}"
     train_paths = _paths_with_cache(
@@ -199,6 +205,8 @@ def run(
         test_anomaly, anomaly_ids, db, k, max_len, cache_dir / f"{tag}_anomaly.pkl", "anomaly paths",
         mode=path_mode, seed=seed,
     )
+    timings["path_selection"] = time.perf_counter() - phase
+    phase = time.perf_counter()
     if noise > 0:
         benign_pool = [path for paths in train_paths.values() for path in paths if path.label == 0]
         # Separate RNG so noise sampling does not change the balanced test sample.
@@ -219,12 +227,16 @@ def run(
         epochs=config["params"]["doc2vec"]["epochs"],
         seed=seed,
     ).fit(train_sentences)
+    timings["doc2vec_train"] = time.perf_counter() - phase
+    phase = time.perf_counter()
     train_vectors = encoder.transform(train_sentences)
     detector = NoveltyDetector(
         kind=detector_kind,
         n_neighbors=config["params"]["lof"]["n_neighbors"],
         seed=seed,
     ).fit(train_vectors)
+    timings["detector_fit"] = time.perf_counter() - phase
+    phase = time.perf_counter()
 
     def score_paths(paths_by_instance):
         sentences, labels, instances = _flatten(paths_by_instance)
@@ -252,6 +264,8 @@ def run(
 
     test_benign_scores, _, test_benign_instances = score_paths(test_benign_paths)
     anomaly_scores, anomaly_labels, anomaly_instances = score_paths(anomaly_paths_keyed)
+    timings["inference_and_calibration"] = time.perf_counter() - phase
+    phase = time.perf_counter()
 
     all_scores = np.concatenate([test_benign_scores, anomaly_scores])
     all_path_labels = np.concatenate([np.zeros(len(test_benign_scores), dtype=int), anomaly_labels])
@@ -367,6 +381,7 @@ def run(
         i: float(np.sum(scores_by_instance.get(i, np.array([])) < threshold)) for i in test_instances
     }
     anomaly_scores_instance = {i: -min_log.get(i, 1e9) for i in test_instances}
+    timings["baselines_and_metrics"] = time.perf_counter() - phase
 
     results = {
         "config": {
@@ -419,6 +434,7 @@ def run(
         "whitelist_calibration": whitelist_calibration,
         "anomaly_score_threshold": anomaly_threshold,
         "runtime_seconds": time.perf_counter() - started,
+        "timings_seconds": timings,
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -475,7 +491,7 @@ def main(argv: list[str] | None = None) -> int:
         split_mode=args.split,
         noise=args.noise,
     )
-    print(json.dumps({k: results[k] for k in ("config", "coverage", "path_level", "runtime_seconds")}, indent=2))
+    print(json.dumps({k: results[k] for k in ("config", "coverage", "path_level", "runtime_seconds", "timings_seconds")}, indent=2))
     print(json.dumps(results["methods"], indent=2))
     return 0
 

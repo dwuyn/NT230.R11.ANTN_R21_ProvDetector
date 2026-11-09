@@ -27,7 +27,8 @@ as its own instance.
 - Cross-dataset: 85% of the source benign trace trains and 15% validates; the
   target benign trace is test-only. No target labels enter training.
 - Training uses benign data only. Validation is benign-only for calibrating the
-  LOF path threshold (5th percentile) and the whitelist cutoff (benign FPR ≤ 5%).
+  LOF path threshold (quantile grid, target instance FPR ≤5%) and the whitelist
+  cutoff (benign FPR ≤5%).
 
 ## Pipeline
 
@@ -37,12 +38,15 @@ as its own instance.
    `R(e) = freq_instances(e) × OUT(src_label) × IN(dst_label)`, all smoothed by
    `(count+1)/(N+2)`. This replaces host frequency (single-host traces) and is
    recorded as an adaptation.
-3. Enumerate time-respecting paths from the root (max 5 edges, beam 2,000),
-   keep top K=20 lowest `∏R(e)`.
+3. Enumerate time-respecting paths from the root (max 5 edges, beam 300,
+   max 50,000 expansions), keep top K=20 lowest `∏R(e)`.
 4. Path → token sentence `P:exe REL F:path …`; PV-DM doc2vec, 100 dims, 100
    epochs, trained on benign train paths only.
-5. LOF (`n_neighbors=20`, novelty) fitted on benign train path vectors; path
-   outlier if score < 5th percentile of benign validation path scores.
+5. LOF (`n_neighbors=20`, novelty) fitted on benign train path vectors.
+   The path threshold is calibrated on benign validation over a quantile grid
+   `{0.001 … 0.10}`: pick the largest quantile whose resulting instance FPR is
+   ≤5%. The selected quantile and achieved validation FPR are stored per run
+   (e.g. 0.10 / 2.9% for WS12, 0.03 / 4.6% for W10).
 6. Instance malicious if at least `t` of its selected paths are outliers
    (primary t=3, sweep 1…5).
 

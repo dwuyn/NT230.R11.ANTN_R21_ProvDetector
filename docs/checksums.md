@@ -8,14 +8,8 @@
 - 4 file JSON đã giải nén và dùng để parse (W10/WS12 benign+anomaly);
 - 6 CSV ProvNinja (`*-fv.csv`, `*-paragraph.csv`).
 
-Kiểm tra:
-
-```bash
-cd data/raw/pku && sha256sum -c ../../manifest.csv 2>/dev/null || true
-```
-
-Lưu ý: manifest dùng đường dẫn tương đối từ repo root, nên chạy kiểm tra từ
-root bằng script:
+Kiểm tra từ repo root bằng script (manifest là CSV, không phải định dạng
+`sha256sum -c`):
 
 ```bash
 python - <<'PY'
@@ -30,4 +24,5 @@ print('all checksums OK')
 PY
 ```
 
-Ubuntu JSON chưa giải nén nên chỉ archive gốc/lồng có checksum.
+Ubuntu đã giải nén và parse; manifest phủ archive gốc/lồng, JSON Windows
+benign+anomaly, JSON Ubuntu `hw17`, annotations và 6 CSV ProvNinja.

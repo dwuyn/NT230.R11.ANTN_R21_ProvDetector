@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 UV := uv
 
-.PHONY: setup env test ingest ws12 w10 cross check clean-cache
+.PHONY: setup env test ingest ws12 w10 cross check variance clean-cache
 
 setup:
 	$(UV) venv --python 3.12 .venv
@@ -31,6 +31,9 @@ cross:
 
 check:
 	$(PY) scripts/check_leakage.py experiments/results/cache
+
+variance:
+	$(PY) experiments/seed_variance.py experiments/results
 
 clean-cache:
 	rm -rf experiments/results/cache
