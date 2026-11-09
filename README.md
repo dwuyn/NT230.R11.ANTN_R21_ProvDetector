@@ -18,26 +18,27 @@ NDSS 2020 (DOI 10.14722/ndss.2020.24167).
 - [x] T07 baseline rule / whitelist / anomaly-score
 - [x] T08 doc2vec PV-DM + LOF + cross-check ProvNinja
 - [x] T09 protocol + leakage check
-- [x] T10 chạy in-dataset WS12/W10 + cross-dataset + 3-seed variance + temporal/noise/K ablation
-- [x] T11 ablation một phần: random paths, detector LOF/OCSVM/IF/RobustCov, K=5/20 (noise + K=50 chưa chạy)
+- [x] T10 chạy in-dataset WS12/W10 + cross-dataset + 5-seed variance + temporal/noise/K ablation
+- [x] T11 ablation: random paths, detector LOF/OCSVM/IF/RobustCov, K=5/20/50, noise 25–90%, temporal
 - [x] T12 error analysis sơ bộ
 - [x] T13 overhead (runtime từng run)
 - [x] T14 case study (`docs/case-studies.md`, 4 case)
 - [x] T15 README/env/checksum/vm-notes
-- [ ] T16 báo cáo + slide
+- [x] T16 báo cáo + slide (`docs/report.md`, `slides/slides.md`)
 
 ## Quick start
 
 ```bash
 make setup          # uv venv 3.12 + pip install -r requirements.txt
 make env            # in phiên bản, kiểm tra pin
-make test           # 8 unit test
+make test           # 14 unit test
 make ingest         # parse 4 Windows JSONL -> data/clean/*.parquet
 make ubuntu         # parse Ubuntu Sysdig (10.5 GB, ~4 phút)
 make ws12           # experiment WS12 -> WS12
 make w10            # experiment W10  -> W10
 make cross          # W10 -> WS12 và WS12 -> W10
 make check          # leakage check trên cache
+make variance       # 5-seed mean/std/95% CI
 ```
 
 Hoặc chạy một cấu hình:
@@ -47,7 +48,8 @@ Hoặc chạy một cấu hình:
 ```
 
 Kết quả: `experiments/results/*.json`, `*_predictions.csv`;
-bảng tổng hợp: `python experiments/format_results.py experiments/results/*_k20_*.json`.
+bảng tổng hợp: `.venv/bin/python experiments/format_results.py` với 4 JSON
+main (xem `docs/report.md` Phụ lục A).
 Hình: `experiments/figs/`.
 
 ## Pipeline
@@ -76,17 +78,18 @@ flowchart LR
 
 | Train → Test | ProvDetector F1 (balanced) | AUROC | Frequency-only F1 | Frequency AUROC |
 |---|---|---|---|---|
-| WS12 → WS12 | 0.905 | 0.943 | 0.935 | 0.950 |
-| W10 → W10 | 0.773 | 0.798 | 0.854 | 0.863 |
-| W10 → WS12 | 0.603 | 0.725 | 0.564 | 0.209 |
+| WS12 → WS12 | 0.915 | 0.942 | 0.935 | 0.950 |
+| W10 → W10 | 0.779 | 0.807 | 0.854 | 0.863 |
+| W10 → WS12 | 0.603 | 0.728 | 0.564 | 0.209 |
 | WS12 → W10 | 0.675 (FPR 0.96) | 0.572 | 0.667 (FPR 1.0) | 0.488 |
 
-Đọc đúng: qua 3 seed, ProvDetector F1 = **0.928 ± 0.021**, frequency-only
-**0.925 ± 0.017** — chênh lệch nhỏ hơn dao động seed, nên **không thể kết luận
-phương pháp nào hơn** in-dataset. Embedding chỉ chuyển tốt hơn ở chiều
-W10→WS12. Random-path ablation cũng không giảm F1 vì nhãn là chính attack
-process (xem `ablation.md`, `seed-variance.md`). Đây là kết quả âm tính trung
-thực, không phải tái lập F1=0.974.
+Đọc đúng: qua 5 seed, ProvDetector F1 = **0.931 ± 0.015** (95% CI
+[0.912, 0.950]), frequency-only **0.915 ± 0.021** (95% CI [0.890, 0.941]).
+Hai CI chồng lấn (0.912–0.941), nên **không thể kết luận phương pháp nào hơn**
+in-dataset. Embedding chỉ chuyển tốt hơn ở chiều W10→WS12. Random-path ablation
+cũng không giảm F1 vì nhãn là chính attack process (xem `ablation.md`,
+`seed-variance.md`). Đây là kết quả âm tính trung thực, không phải tái lập
+F1=0.974.
 
 - Bảng đầy đủ: `experiments/results/main-table.md`, `ablation.md`,
   `robustness.md` (temporal/noise/K), `ubuntu.md` (heuristic-label Linux).
@@ -113,6 +116,8 @@ Ubuntu đã parse với nhãn heuristic từ annotation gốc; chưa dùng cho m
 - `experiments/protocol.md` — protocol khóa.
 - `docs/limitations.md`, `docs/error-analysis.md`, `experiments/results/error-analysis-*.md` — hạng mục 4.
 - `experiments/results/main-table.md`, `ablation.md`, `robustness.md`, `confusion-matrices.md`, `seed-variance.md`, `signal-noise.md`, `path-sanity.md` — bảng kết quả.
+- `docs/report.md` — báo cáo tổng hợp 5 hạng mục rubric.
+- `slides/slides.md` — slide 15 trang (Marp), hướng dẫn render trong `slides/README.md`.
 - `docs/requirements-audit.md` — đối chiếu đề bài/rubric và danh sách gap.
 - `docs/venue-note.md` — NDSS 2020 vs đề "NDSS 2025".
 
