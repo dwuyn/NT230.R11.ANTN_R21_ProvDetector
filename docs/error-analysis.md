@@ -8,8 +8,8 @@
 
 | Run | Positives | ProvDetector FN | FP trên benign trace | FP full test (gồm benign trong anomaly trace) | Chain recall |
 |---|---|---|---|---|---|
-| WS12→WS12 | 43 | 0 | 27/754 | 645/3,887 | 5/5 = 1.000 |
-| W10→W10 | 136 | 32 | 43/926 | 568/3,238 | 37/46 = 0.804 |
+| WS12→WS12 | 43 | 0 | 27/754 | 642/3,887 | 5/5 = 1.000 |
+| W10→W10 | 136 | 32 | 26/926 | 483/3,238 | 37/46 = 0.804 |
 
 Chain recall = tỷ lệ chuỗi spawn (gom theo ancestor) có ít nhất một process bị
 bắt. Rule heuristic: 0 recall ở cả hai trace. Frequency/whitelist/score bắt gần
@@ -19,12 +19,13 @@ hết positive nhưng FPR cao (xem `main-table.md`).
 
 | Trace | Instance | Hành vi | Vì sao bị flag |
 |---|---|---|---|
-| WS12 | `NGenTask.exe /RuntimeWide /StopEvent` | .NET native image maintenance | 20/20 path hiếm; process ít gặp trong benign train |
-| WS12 | `svchost.exe -k AppReadiness` | Windows AppReadiness service | path hiếm, graph nhỏ (10 path) |
-| WS12 | `postgres` (10 instance) | DB worker đọc file dữ liệu riêng | file path hiếm, lặp lại giữa các instance |
-| W10 | `DllHost.exe /Processid:{…}` | COM surrogate | path hiếm, không có mẫu benign tương ứng |
-| W10 | `python.exe … pgAdmin4.py` | pgAdmin web server | tool hợp lệ chạy script, giống interpreter abuse |
-| W10 | `chrome.exe --type=utility --utility-sub-type=storage` | Chrome storage utility | process con + file cache hiếm |
+| WS12 | `taskhost.exe` (4), `taskeng.exe` (2) | Task Scheduler host | process ít gặp trong benign train, path hiếm |
+| WS12 | `NGenTask.exe` / `ngen.exe` (2+2) | .NET native image maintenance | 20/20 path hiếm; process ít gặp |
+| WS12 | `wmiprvse.exe` (2), `svchost.exe` (1) | WMI / service host | path hiếm, graph nhỏ |
+| WS12 | `googleupdate.exe`, `DllHost.exe`, `logonui.exe` (1 mỗi loại) | updater / COM / logon | path hiếm của process hợp lệ |
+| W10 | `svchost.exe` (7), `RuntimeBroker.exe` (4) | service host / UWP broker | path hiếm, không có mẫu benign tương ứng |
+| W10 | `pgAdmin4` / `python` (3) | pgAdmin web server | tool hợp lệ chạy script, giống interpreter abuse |
+| W10 | `taskhostw.exe`, `backgroundTaskHost.exe`, `DllHost.exe`, `CompatTelRunner.exe` | task/COM/telemetry | process con + file cache hiếm |
 
 Đây là các nhóm FP dự kiến trong synthesis §2.5/§7.3: updater/maintenance,
 admin/tool hợp lệ, browser download-and-open. Không có FP nào là "file lạ" đơn

@@ -2,9 +2,9 @@
 
 > Nguồn: `docs/source/NT230-FinaL-topics-final-v22.sept2026.xlsm`,
 > sheet `Research Track` dòng 25 (R21) và sheet `Research Track - Rubric`.
-> Audit ngày 2026-10-25, đối chiếu trực tiếp với artifact trong repo.
-> Kết luận ngắn: **kỹ thuật đã đạt mức "Đạt" cho HM1–HM4; HM5 chưa đủ vì thiếu
-> báo cáo + slide; chưa nên nộp.**
+> Audit ngày 2026-10-25, cập nhật 2026-11-10 sau khi hoàn tất T16.
+> Kết luận ngắn: **HM1–HM5 đã có artifact tương ứng**; các việc còn lại là
+> khuyến nghị (container, người thứ 2 chạy lại, temporal W10), không chặn nộp.
 
 ## 1. Yêu cầu đề tài R21
 
@@ -27,7 +27,7 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 | Kịch bản lặp lại | `experiments/protocol.md`, `Makefile`, `scripts/ingest_all.sh`, seed | ✅ |
 | Baseline | rule, whitelist, frequency, anomaly-score, 3 detector phụ | ✅ |
 | Kết quả detection | `main-table.md`, `confusion-matrices.md` | ✅ |
-| Overhead | `experiments/results/overhead.md` (runtime + storage) | ✅ mức tổng; chưa per-stage |
+| Overhead | `experiments/results/overhead.md` (runtime, storage, per-stage) | ✅ runtime + storage + per-stage timings |
 | Case study trace | `docs/case-studies.md` + 4 hình graph | ✅ |
 | FP từ ứng dụng bình thường | `docs/error-analysis.md` (NGenTask, svchost, pgAdmin, Chrome) | ✅ |
 | Giới hạn telemetry | `docs/threat-model.md` §2, `docs/limitations.md` §5 | ✅ |
@@ -54,8 +54,9 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
   dataset).
 - Đã có K=5/20/50, noise 25–90%, temporal; thiếu notebook (thay bằng script +
   JSON log).
-- Đã có 3-seed variance (`experiments/results/seed-variance.md`): ProvDetector
-  F1 0.928±0.021, frequency 0.925±0.017.
+- Đã có 5-seed variance (`experiments/results/seed-variance.md`): ProvDetector
+  F1 0.931±0.015 (95% CI [0.912, 0.950]), frequency 0.915±0.021
+  (95% CI [0.890, 0.941]); hai CI chồng lấn.
 - Kết luận: **Đạt**; "khá/giỏi" đã đủ về ablation/seed.
 
 ### HM3 — Dataset và chất lượng dữ liệu (2.0)
@@ -73,39 +74,38 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 
 - Có: P/R/F1/FPR, confusion matrix, error taxonomy, FP/FN cụ thể, limitations,
   threats-to-validity, cross-dataset, case study, signal/noise analysis.
-- Đã có seed variance, temporal, noise, cross-dataset, case study. Thiếu CI 95%
-  (chỉ std mẫu n=3) và báo cáo tổng hợp.
-- Kết luận: **Đạt**; "khá/giỏi" còn CI và báo cáo.
+- Đã có seed variance + 95% CI, temporal, noise, cross-dataset, case study.
+- Kết luận: **Đạt**; đã có CI và báo cáo tổng hợp (`docs/report.md`).
 
 ### HM5 — Tái lập, đạo đức, trình bày (0.5)
 
 - Có: README, env lock, checksum, VM notes, test, hình, repo public, không
-  malware.
-- Thiếu: **`docs/report.md` và `slides/` chưa có**; không có container
-  (chỉ venv); chưa có người thứ 2 chạy lại.
-- Kết luận: **CHƯA ĐẠT ĐẦY ĐỦ** — đây là việc bắt buộc trước khi nộp.
+  malware; `docs/report.md` và `slides/slides.md` đã có.
+- Còn khuyến nghị: container (Dockerfile) thay vì chỉ venv; người thứ 2 chạy
+  lại từ README.
+- Kết luận: **Đạt**; các mục còn lại là khuyến nghị, không chặn nộp.
 
 ## 3. Các tuyên bố cần tránh
 
 - **Không** nói "tái lập F1=0.974" hoặc "tái lập kết quả paper": dataset khác,
   nhãn khác, kết quả khác.
-- **Không** nói frequency-only thua ProvDetector: qua 3 seed nó ngang
-  (0.925 ± 0.017 vs 0.928 ± 0.021, chênh lệch trong sai số); embedding chỉ
+- **Không** nói frequency-only thua ProvDetector: qua 5 seed nó ngang
+  (0.915 ± 0.021 vs 0.931 ± 0.015; CI chồng lấn); embedding chỉ
   chuyển tốt hơn ở W10→WS12.
 - **Không** nói random paths kém: ablation cho thấy không giảm F1, vì nhãn là
   attack process.
 - **Không** nói cross-dataset hoạt động: WS12→W10 FPR 96%.
 
-## 4. Việc bắt buộc còn lại
+## 4. Việc còn lại
 
-1. `docs/report.md` theo đúng 5 hạng mục + bảng cross-ref artifact.
-2. `slides/` 12–15 slide + demo.
-3. Container (Dockerfile) hoặc hướng dẫn venv đủ rõ; đã có venv.
-4. (Khuyến nghị) temporal cho W10, CI 95%.
+1. [x] `docs/report.md` theo đúng 5 hạng mục + bảng cross-ref artifact.
+2. [x] `slides/slides.md` 15 slide + hướng dẫn render.
+3. [ ] Container (Dockerfile) — khuyến nghị; hướng dẫn venv trong README đã đủ.
+4. [ ] (Khuyến nghị) temporal cho W10; CI 95% đã có cho WS12.
 
 ## 5. Kết luận
 
 Đồ án đã có **pipeline thật, dữ liệu thật, kết quả thật, phân tích lỗi thật**.
-Phần kỹ thuật đủ để bảo vệ ở mức Đạt; phần trình bày (report/slide) và một số
-kiểm chứng thống kê vẫn còn thiếu. Không có artifact nguy hiểm hoặc dữ liệu
-cá nhân trong repo.
+HM1–HM5 đều có artifact tương ứng; report và slide đã hoàn tất, CI 5 seed đã
+có. Các việc còn lại (container, người thứ 2 chạy lại, temporal W10) là
+khuyến nghị. Không có artifact nguy hiểm hoặc dữ liệu cá nhân trong repo.

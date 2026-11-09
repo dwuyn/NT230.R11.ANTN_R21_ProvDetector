@@ -45,34 +45,35 @@
 
 ## 4. Observed results and what they mean
 
-- WS12→WS12: ProvDetector balanced F1 0.915, AUROC 0.942; whitelist 0.905;
+- WS12→WS12: ProvDetector balanced F1 0.915, AUROC 0.942; whitelist 0.869;
   anomaly-score 0.869. The rule baseline fails (recall 0), as in the paper.
-- W10→W10: ProvDetector balanced F1 0.773, recall 0.765, AUROC 0.798;
+- W10→W10: ProvDetector balanced F1 0.779, recall 0.765, AUROC 0.807;
   frequency-only baseline balanced F1 0.854 / AUC 0.863, anomaly-score
   F1 0.850 / AUC 0.889. Pure regularity is at least as strong as the embedding
   on this trace.
 - Temporal split (WS12): ProvDetector F1 0.905 / AUROC 0.942 versus random
-  0.905 / 0.943; frequency 0.935. The capture has no measurable drift at this
+  0.915 / 0.942; frequency 0.935. The capture has no measurable drift at this
   granularity, so temporal does not change the conclusion.
 - Noise injection (path replacement): recall 1.000 → 0.791 → 0.767 → 0.535 at
   25/50/75/90% noise; FPR fixed at 0.186. The embedding detector degrades as
   expected once attack paths are diluted.
-- K ablation: K=5 F1 0.956/AUROC 0.953; K=20 0.905/0.943; K=50 0.925/0.905.
+- K ablation: K=5 F1 0.956/AUROC 0.953; K=20 0.915/0.942; K=50 0.925/0.905.
   More paths help recall but add noisy candidates and lower ranking quality.
-- WS12→WS12 over 3 seeds: ProvDetector F1 0.928 ± 0.021, AUROC 0.947 ± 0.007;
-  frequency-only F1 0.925 ± 0.017, AUROC 0.950 ± 0.001. The difference is
-  smaller than the seed spread, so neither method can be declared better
-  in-dataset. The simulated attack processes are rare by construction, which
-  makes frequency a strong baseline.
-- Cross-dataset W10→WS12 flips the comparison: ProvDetector AUC 0.725,
+- WS12→WS12 over 5 seeds: ProvDetector F1 0.931 ± 0.015 (95% CI [0.912,
+  0.950]), AUROC 0.948 ± 0.005; frequency-only F1 0.915 ± 0.021 (95% CI
+  [0.890, 0.941]), AUROC 0.951 ± 0.001. The confidence intervals overlap, so
+  neither method can be declared better in-dataset. The simulated attack
+  processes are rare by construction, which makes frequency a strong baseline.
+- Cross-dataset W10→WS12 flips the comparison: ProvDetector AUC 0.728,
   frequency-only AUC 0.209 (balanced F1 0.564 at 95% FPR). WS12→W10:
-  ProvDetector AUC 0.571, frequency-only AUC 0.488, anomaly-score AUC 0.739.
+  ProvDetector AUC 0.572, frequency-only AUC 0.488, anomaly-score AUC 0.739.
   Embedding transfers better than raw frequency in one direction, but neither
   is deployment-grade.
-- K ablation is non-monotone: K=5 beats K=20 on WS12 (F1 0.956 vs 0.905,
-  FPR 0.093 vs 0.209); more paths add noisy candidates. K=50 was not completed.
+- W10-source LOF threshold is numerically large (`-1.14e7`) because a few benign
+  validation path scores have a heavy tail; quantile calibration still gives
+  3.6% instance FPR. The absolute threshold is not interpretable.
 - Random-path ablation does **not** degrade WS12: balanced F1 0.945
-  (AUROC 0.903) versus rare paths 0.905/0.943. Because the positive label is
+  (AUROC 0.903) versus rare paths 0.915/0.942. Because the positive label is
   the attack process itself, nearly every path from it is attack-related; the
   paper instead labels a mostly-benign victim program. This ablation therefore
   does not test the paper's path-selection claim fairly.
@@ -81,9 +82,6 @@
   ~1 for most validation instances and the calibrated threshold flags nothing.
   We report it as a failed baseline and use the continuous frequency score
   instead.
-- ProvNinja cross-check: on the published 50-dim features, benign FPR 5.2%,
-  anomaly flag rate 21.8%, gadget flag rate 97.0%. The detector separates
-  adversarial gadgets but only weakly separates the anomaly set.
 - ProvNinja cross-check: on the published 50-dim features, benign FPR 5.2%,
   anomaly flag rate 21.8%, gadget flag rate 97.0%. The detector separates
   adversarial gadgets but only weakly separates the anomaly set.

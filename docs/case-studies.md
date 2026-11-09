@@ -57,8 +57,8 @@ rule không kích hoạt. Đây là lý do paper dùng path rarity thay vì rule
 - Nguyên nhân: vocabulary path (tên DLL, đường dẫn, process) và scale
   regularity khác giữa Windows Server 2012 và Windows 10; threshold calibrate
   trên WS12 không chuyển sang W10.
-- Chiều ngược lại W10→WS12 tốt hơn (AUROC 0.725, FPR 0.067) nhưng vẫn chưa
-  đủ để triển khai.
+- Chiều ngược lại W10→WS12 tốt hơn (AUROC 0.728, FPR 0.062) nhưng path-level
+  AUROC chỉ 0.363; vẫn chưa đủ để triển khai.
 
 ## Giới hạn của case study
 

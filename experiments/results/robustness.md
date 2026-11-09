@@ -4,7 +4,7 @@
 
 | Split | Prov F1 | Prov FPR | Prov AUROC | Freq F1 | Freq AUROC |
 |---|---|---|---|---|---|
-| random | 0.905 | 0.209 | 0.943 | 0.935 | 0.950 |
+| random | 0.915 | 0.186 | 0.942 | 0.935 | 0.950 |
 | temporal | 0.905 | 0.209 | 0.942 | 0.935 | 0.954 |
 
 Temporal split sorts instances by `start`; train max start < val min start < test min start (verified). The test sets differ (instance overlap 3216/3697), but the metrics are within seed variance.
@@ -25,9 +25,12 @@ Each malicious instance keeps `round((1-noise)·K)` attack paths; the rest are r
 | K | Prov F1 | Prov FPR | Prov AUROC | Freq F1 | Freq AUROC | Runtime (s) |
 |---|---|---|---|---|---|---|
 | 5 | 0.956 | 0.093 | 0.953 | 0.935 | 0.950 | 101.4 |
-| 20 | 0.905 | 0.209 | 0.943 | 0.935 | 0.950 | 136.1 |
+| 20 | 0.915 | 0.186 | 0.942 | 0.935 | 0.950 | 150.8 |
 | 50 | 0.925 | 0.163 | 0.905 | 0.935 | 0.950 | 401.7 |
 
-K is not monotone: K=5 has the best F1 (0.956) and AUROC (0.953); K=20 is slightly worse; K=50 improves F1 over K=20 but lowers AUROC to 0.905. More paths add noisy candidates. K=20 is a reasonable default; K=5 is cheaper and slightly better on this trace.
+K is not monotone: K=5 has the best F1 (0.956) and AUROC (0.953); K=20 is
+slightly worse; K=50 improves F1 over K=20 (0.925) but lowers AUROC to 0.905.
+More paths add noisy candidates. K=20 is a reasonable default; K=5 is cheaper
+and slightly better on this trace.
 
 > All results are on the simulated PKU-ASAL WS12 trace; they are not a reproduction of the paper's enterprise F1.
