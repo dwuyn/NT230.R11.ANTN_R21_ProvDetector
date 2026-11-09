@@ -1,4 +1,4 @@
-# Error analysis — WS12_WS12_k20_L5_seed20261025_predictions
+# Error analysis — WS12_WS12_k20_L5_rare_lof_random_noise0_seed20261025_predictions
 
 
 ## Chain-level recall (at least one malicious process in the spawn chain)
@@ -13,12 +13,12 @@
 ## False positives (benign instances flagged)
 
 - **provdetector**: 27/754 benign instances flagged
-  - top process names: [('postgres', 10), ('conhost', 1), ('netstat', 1), ('notepad', 1), ('cmd', 1), ('wmiprvse', 1)]
+  - top process names: [('taskhost', 4), ('ngentask', 2), ('unknown', 2), ('ngen', 2), ('taskeng', 2), ('wmiprvse', 2), ('svchost', 1), ('wermgr', 1)]
 - **rule**: 0/754 benign instances flagged
 - **whitelist**: 45/754 benign instances flagged
-  - top process names: [('postgres', 19), ('cmd', 2), ('conhost', 1), ('netstat', 1), ('notepad', 1), ('wmiprvse', 1)]
+  - top process names: [('taskeng', 7), ('googleupdate', 7), ('unknown', 5), ('taskhost', 4), ('conhost', 2), ('ngentask', 2), ('ngen', 2), ('wmiprvse', 2)]
 - **anomaly_score**: 45/754 benign instances flagged
-  - top process names: [('postgres', 19), ('cmd', 2), ('conhost', 1), ('netstat', 1), ('notepad', 1), ('wmiprvse', 1)]
+  - top process names: [('taskeng', 7), ('googleupdate', 7), ('unknown', 5), ('taskhost', 4), ('conhost', 2), ('ngentask', 2), ('ngen', 2), ('wmiprvse', 2)]
 
 ## False negatives (malicious instances missed)
 

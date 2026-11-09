@@ -1,0 +1,274 @@
+{
+  "config": {
+    "train_dataset": "WS12",
+    "test_dataset": "WS12",
+    "seed": 2,
+    "k": 20,
+    "max_len": 5,
+    "path_mode": "rare",
+    "detector": "lof",
+    "split_mode": "random",
+    "noise": 0.0,
+    "threshold_quantile": 0.1,
+    "calibrated_val_fpr": 0.04780876494023904,
+    "primary_t": 3,
+    "train_instances": 3516,
+    "val_instances": 753,
+    "benign_test_instances": 754,
+    "anomaly_instances": 3176,
+    "positive_instances": 43
+  },
+  "coverage": {
+    "train_paths": 13300,
+    "val_paths": 2920,
+    "test_benign_paths": 2861,
+    "anomaly_paths": 17031,
+    "train_instances_with_paths": 3516,
+    "test_benign_with_paths": 754,
+    "anomaly_with_paths": 3176
+  },
+  "lof_threshold": 0.34046396428902953,
+  "path_level": {
+    "tp": 565,
+    "fp": 5283,
+    "tn": 13994,
+    "fn": 50,
+    "precision": 0.09661422708618331,
+    "recall": 0.9186991869918699,
+    "f1": 0.1748414049203156,
+    "fpr": 0.274057166571562,
+    "support": 19892
+  },
+  "path_level_balanced": {
+    "tp": 565,
+    "fp": 170,
+    "tn": 445,
+    "fn": 50,
+    "precision": 0.7687074829931972,
+    "recall": 0.9186991869918699,
+    "f1": 0.8370370370370371,
+    "fpr": 0.2764227642276423,
+    "support": 1230
+  },
+  "path_ranking": {
+    "auroc": 0.8521028261068523,
+    "auprc": 0.09886586562105287
+  },
+  "instance_ranking": {
+    "provdetector": {
+      "auroc": 0.9551097576297857,
+      "auprc": 0.1484438503107028
+    },
+    "whitelist": {
+      "auroc": 0.9024954978132236,
+      "auprc": 0.05368289637952559
+    },
+    "anomaly_score": {
+      "auroc": 0.9525909262239666,
+      "auprc": 0.1268341915724806
+    },
+    "frequency_score": {
+      "auroc": 0.9514601444289552,
+      "auprc": 0.11495066877464559
+    }
+  },
+  "instance_level_t_sweep": {
+    "1": {
+      "tp": 43,
+      "fp": 750,
+      "tn": 3137,
+      "fn": 0,
+      "precision": 0.05422446406052964,
+      "recall": 1.0,
+      "f1": 0.1028708133971292,
+      "fpr": 0.1929508618471829,
+      "support": 3930
+    },
+    "2": {
+      "tp": 43,
+      "fp": 723,
+      "tn": 3164,
+      "fn": 0,
+      "precision": 0.05613577023498695,
+      "recall": 1.0,
+      "f1": 0.10630407911001237,
+      "fpr": 0.18600463082068433,
+      "support": 3930
+    },
+    "3": {
+      "tp": 43,
+      "fp": 527,
+      "tn": 3360,
+      "fn": 0,
+      "precision": 0.07543859649122807,
+      "recall": 1.0,
+      "f1": 0.1402936378466558,
+      "fpr": 0.13558013892462054,
+      "support": 3930
+    },
+    "4": {
+      "tp": 43,
+      "fp": 494,
+      "tn": 3393,
+      "fn": 0,
+      "precision": 0.08007448789571694,
+      "recall": 1.0,
+      "f1": 0.1482758620689655,
+      "fpr": 0.12709030100334448,
+      "support": 3930
+    },
+    "5": {
+      "tp": 33,
+      "fp": 394,
+      "tn": 3493,
+      "fn": 10,
+      "precision": 0.07728337236533958,
+      "recall": 0.7674418604651163,
+      "f1": 0.14042553191489363,
+      "fpr": 0.10136351942372009,
+      "support": 3930
+    }
+  },
+  "methods": {
+    "provdetector": {
+      "full": {
+        "tp": 43,
+        "fp": 527,
+        "tn": 3360,
+        "fn": 0,
+        "precision": 0.07543859649122807,
+        "recall": 1.0,
+        "f1": 0.1402936378466558,
+        "fpr": 0.13558013892462054,
+        "support": 3930
+      },
+      "balanced": {
+        "tp": 43,
+        "fp": 6,
+        "tn": 37,
+        "fn": 0,
+        "precision": 0.8775510204081632,
+        "recall": 1.0,
+        "f1": 0.9347826086956522,
+        "fpr": 0.13953488372093023,
+        "support": 86
+      }
+    },
+    "rule_heuristic": {
+      "full": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3887,
+        "fn": 43,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "support": 3930
+      },
+      "balanced": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 43,
+        "fn": 43,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "support": 86
+      }
+    },
+    "whitelist": {
+      "full": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3887,
+        "fn": 43,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "support": 3930
+      },
+      "balanced": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 43,
+        "fn": 43,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "support": 86
+      }
+    },
+    "anomaly_score": {
+      "full": {
+        "tp": 43,
+        "fp": 679,
+        "tn": 3208,
+        "fn": 0,
+        "precision": 0.05955678670360111,
+        "recall": 1.0,
+        "f1": 0.11241830065359477,
+        "fpr": 0.1746848469256496,
+        "support": 3930
+      },
+      "balanced": {
+        "tp": 43,
+        "fp": 3,
+        "tn": 40,
+        "fn": 0,
+        "precision": 0.9347826086956522,
+        "recall": 1.0,
+        "f1": 0.9662921348314606,
+        "fpr": 0.06976744186046512,
+        "support": 86
+      }
+    },
+    "frequency_score": {
+      "full": {
+        "tp": 43,
+        "fp": 725,
+        "tn": 3162,
+        "fn": 0,
+        "precision": 0.055989583333333336,
+        "recall": 1.0,
+        "f1": 0.10604192355117141,
+        "fpr": 0.1865191664522768,
+        "support": 3930
+      },
+      "balanced": {
+        "tp": 43,
+        "fp": 6,
+        "tn": 37,
+        "fn": 0,
+        "precision": 0.8775510204081632,
+        "recall": 1.0,
+        "f1": 0.9347826086956522,
+        "fpr": 0.13953488372093023,
+        "support": 86
+      }
+    }
+  },
+  "whitelist_cutoff": 0.03,
+  "whitelist_threshold": 1.0,
+  "whitelist_val_fpr": 0.0,
+  "whitelist_calibration": {
+    "support_cutoff": 0.03,
+    "val_fpr": 0.0
+  },
+  "anomaly_score_threshold": -19.218829116661993,
+  "runtime_seconds": 134.37389379000024,
+  "timings_seconds": {
+    "load_traces": 10.35337807299993,
+    "frequency_db": 5.083126868000363,
+    "path_selection": 4.66208930699986,
+    "doc2vec_train": 31.180156585000077,
+    "detector_fit": 29.89374950699994,
+    "inference_and_calibration": 51.82618183100021,
+    "baselines_and_metrics": 1.3587704050000866
+  },
+  "frequency_threshold": 4.701062171925354,
+  "frequency_val_fpr": 0.04780876494023904
+}

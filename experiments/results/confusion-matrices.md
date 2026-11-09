@@ -2,12 +2,12 @@
 
 | Train → Test | Method | TN | FP | FN | TP |
 |---|---|---|---|---|---|
-| WS12→WS12 | provdetector | 34 | 9 | 0 | 43 |
+| WS12→WS12 | provdetector | 35 | 8 | 0 | 43 |
 | WS12→WS12 | rule_heuristic | 43 | 0 | 43 | 0 |
 | WS12→WS12 | whitelist | 30 | 13 | 0 | 43 |
 | WS12→WS12 | anomaly_score | 30 | 13 | 0 | 43 |
 | WS12→WS12 | frequency_score | 37 | 6 | 0 | 43 |
-| W10→W10 | provdetector | 107 | 29 | 32 | 104 |
+| W10→W10 | provdetector | 109 | 27 | 32 | 104 |
 | W10→W10 | rule_heuristic | 136 | 0 | 136 | 0 |
 | W10→W10 | whitelist | 136 | 0 | 136 | 0 |
 | W10→W10 | anomaly_score | 96 | 40 | 6 | 130 |

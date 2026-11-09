@@ -5,6 +5,10 @@
     "seed": 20261025,
     "k": 20,
     "max_len": 5,
+    "path_mode": "rare",
+    "detector": "lof",
+    "split_mode": "random",
+    "noise": 0.0,
     "threshold_quantile": 0.1,
     "calibrated_val_fpr": 0.027888446215139442,
     "primary_t": 3,
@@ -26,34 +30,34 @@
   "lof_threshold": 0.5,
   "path_level": {
     "tp": 2280,
-    "fp": 133215,
-    "tn": 4605,
+    "fp": 132995,
+    "tn": 4825,
     "fn": 16,
-    "precision": 0.016827189195173252,
+    "precision": 0.016854555535021253,
     "recall": 0.9930313588850174,
-    "f1": 0.033093598275649345,
-    "fpr": 0.966586852416195,
+    "f1": 0.03314652070567197,
+    "fpr": 0.9649905674067625,
     "support": 140116
   },
   "path_level_balanced": {
     "tp": 2280,
-    "fp": 2214,
-    "tn": 82,
+    "fp": 2209,
+    "tn": 87,
     "fn": 16,
-    "precision": 0.507343124165554,
+    "precision": 0.5079082200935621,
     "recall": 0.9930313588850174,
-    "f1": 0.6715758468335787,
-    "fpr": 0.9642857142857143,
+    "f1": 0.6720707442888725,
+    "fpr": 0.9621080139372822,
     "support": 4592
   },
   "path_ranking": {
-    "auroc": 0.41893861868255167,
-    "auprc": 0.012766377440314832
+    "auroc": 0.4268571587213944,
+    "auprc": 0.012952762966136589
   },
   "instance_ranking": {
     "provdetector": {
-      "auroc": 0.5717178426978764,
-      "auprc": 0.020190500509763586
+      "auroc": 0.5722979957403411,
+      "auprc": 0.02020469488010329
     },
     "whitelist": {
       "auroc": 0.5,
@@ -255,7 +259,16 @@
     "val_fpr": 0.05046480743691899
   },
   "anomaly_score_threshold": -14.629784604975857,
-  "runtime_seconds": 499.0278563009997,
+  "runtime_seconds": 445.8504690149998,
+  "timings_seconds": {
+    "load_traces": 8.017102800999965,
+    "frequency_db": 6.047394791999977,
+    "path_selection": 36.34559247800007,
+    "doc2vec_train": 37.916915567999695,
+    "detector_fit": 37.89319718200022,
+    "inference_and_calibration": 312.7446203559998,
+    "baselines_and_metrics": 6.854942971999662
+  },
   "frequency_threshold": 0.9155739904941014,
   "frequency_val_fpr": 0.05046480743691899
 }

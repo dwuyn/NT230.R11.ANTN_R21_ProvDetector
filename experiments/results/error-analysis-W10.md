@@ -1,4 +1,4 @@
-# Error analysis — W10_W10_k20_L5_seed20261025_predictions
+# Error analysis — W10_W10_k20_L5_rare_lof_random_noise0_seed20261025_predictions
 
 
 ## Chain-level recall (at least one malicious process in the spawn chain)
@@ -12,12 +12,12 @@
 
 ## False positives (benign instances flagged)
 
-- **provdetector**: 43/926 benign instances flagged
-  - top process names: [('powershell', 2), ('chrome', 2), ('wordpad', 2), ('svchost', 2), ('dllhost', 2), ('msedge', 1), ('backgroundtaskhost', 1), ('whoami', 1)]
+- **provdetector**: 26/926 benign instances flagged
+  - top process names: [('svchost', 7), ('runtimebroker', 4), ('pgadmin4', 3), ('taskhostw', 2), ('backgroundtaskhost', 2), ('dllhost', 1), ('unknown', 1), ('compattelrunner', 1)]
 - **rule**: 0/926 benign instances flagged
 - **whitelist**: 0/926 benign instances flagged
 - **anomaly_score**: 54/926 benign instances flagged
-  - top process names: [('csc', 3), ('svchost', 2), ('runtimebroker', 2), ('reg', 2), ('backgroundtaskhost', 1), ('whoami', 1), ('chrome', 1), ('notepad', 1)]
+  - top process names: [('pgadmin4', 7), ('python', 5), ('mpcmdrun', 5), ('chrome', 5), ('msedge', 4), ('svchost', 3), ('dmclient', 2), ('sc', 2)]
 
 ## False negatives (malicious instances missed)
 
