@@ -1,0 +1,16 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/r21-provdetector",
+  "title": "R21 ProvDetector",
+  "code_file": "r21_provdetector.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "YOUR_KAGGLE_USERNAME/pku-asal-windows",
+    "YOUR_KAGGLE_USERNAME/provninja-sample"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

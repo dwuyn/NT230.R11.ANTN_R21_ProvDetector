@@ -95,6 +95,38 @@ F1=0.974.
   `robustness.md` (temporal/noise/K), `ubuntu.md` (heuristic-label Linux).
 - Cross-check ProvNinja: `experiments/results/provninja-check.json`.
 - Error analysis: `docs/error-analysis.md`.
+- Victim-level post-hoc (`experiments/victim_eval.py`): W10 có 56 victim;
+  ProvDetector full F1 0.189 / recall 0.411, anomaly-score F1 0.194,
+  frequency-only F1 0.175. WS12 chỉ có 4 victim nên không ổn định.
+  Chi tiết: `experiments/results/victim-level-*.md`.
+
+## Docker
+
+Image chỉ chứa code + dependency, không chứa `data/` (17 GB). Mount dữ liệu khi
+chạy experiment:
+
+```bash
+docker build -t r21-provdetector .
+docker run --rm r21-provdetector                  # 14 unit tests
+docker run --rm -v "$PWD/data:/app/data" r21-provdetector \
+  python -m src.experiment --train WS12 --test WS12
+```
+
+## Kaggle GPU
+
+Không chạy experiment nặng trên máy local. Dùng notebook
+`kaggle/r21_provdetector.ipynb`:
+
+1. Upload private dataset `pku-asal-windows` (cây `pku/SimulatedW10` +
+   `pku/SimulatedWS12`) và `provninja-sample`.
+2. Sửa `kaggle/kernel-metadata.json` (username + dataset slug).
+3. `kaggle kernels push -p kaggle` hoặc upload notebook trên web; bật
+   **GPU T4 x2** + **Internet**.
+4. Notebook tự clone repo, tạo venv Python 3.12, ingest, chạy main + temporal
+   + 5 seed + victim-level, và zip `experiments/results/`.
+
+Lưu ý: pipeline hiện tại **CPU-bound**; GPU không được dùng bởi code hiện tại.
+Chi tiết và hướng GPU thật: `kaggle/README.md`.
 
 ## Dữ liệu
 

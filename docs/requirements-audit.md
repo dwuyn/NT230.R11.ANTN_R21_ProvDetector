@@ -63,8 +63,8 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 
 - Có: manifest + SHA-256, data card, schema, label guide, duplicate audit,
   leakage control, cross-dataset split, license/ethics.
-- Đã có temporal split WS12 (`robustness.md`) và parse Ubuntu (nhãn heuristic
-  từ annotation, 19 instance). Không đóng góp dataset mới (optional).
+- Đã có temporal WS12; W10 temporal split đã verify ordered (sorted `start`),
+  full metric chạy qua `kaggle/run_experiments.sh`.
 - Đã có metric Ubuntu heuristic (`experiments/results/ubuntu.md`): Prov F1
   0.174, frequency 0.625, anomaly-score 0.686; 19 positive.
 - Thiếu: temporal cho W10 (MSec không đơn điệu).
@@ -75,15 +75,17 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 - Có: P/R/F1/FPR, confusion matrix, error taxonomy, FP/FN cụ thể, limitations,
   threats-to-validity, cross-dataset, case study, signal/noise analysis.
 - Đã có seed variance + 95% CI, temporal, noise, cross-dataset, case study.
+- Đã có post-hoc victim-level (`experiments/victim_eval.py`,
+  `experiments/results/victim-level-*.md`): W10 56 victim, Prov recall 0.411;
+  WS12 chỉ 4 victim nên không ổn định.
 - Kết luận: **Đạt**; đã có CI và báo cáo tổng hợp (`docs/report.md`).
 
 ### HM5 — Tái lập, đạo đức, trình bày (0.5)
 
 - Có: README, env lock, checksum, VM notes, test, hình, repo public, không
-  malware; `docs/report.md` và `slides/slides.md` đã có.
-- Còn khuyến nghị: container (Dockerfile) thay vì chỉ venv; người thứ 2 chạy
-  lại từ README.
-- Kết luận: **Đạt**; các mục còn lại là khuyến nghị, không chặn nộp.
+  malware; `docs/report.md`, `slides/slides.md`, `Dockerfile`.
+- Còn khuyến nghị: người thứ 2 chạy lại từ README.
+- Kết luận: **Đạt**; mục còn lại là khuyến nghị, không chặn nộp.
 
 ## 3. Các tuyên bố cần tránh
 
@@ -100,8 +102,9 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 
 1. [x] `docs/report.md` theo đúng 5 hạng mục + bảng cross-ref artifact.
 2. [x] `slides/slides.md` 15 slide + hướng dẫn render.
-3. [ ] Container (Dockerfile) — khuyến nghị; hướng dẫn venv trong README đã đủ.
-4. [ ] (Khuyến nghị) temporal cho W10; CI 95% đã có cho WS12.
+3. [x] Container (`Dockerfile`, `.dockerignore`) — build + 14 test pass.
+4. [x] Temporal W10 split đã verify ordered; full metric chạy trên Kaggle
+   runner (`kaggle/run_experiments.sh`), không chạy local.
 
 ## 5. Kết luận
 

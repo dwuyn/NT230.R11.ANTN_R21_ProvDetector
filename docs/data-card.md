@@ -107,10 +107,11 @@ is low enough not to explain the results.
 - **Single host / session**: `H(e)` (host frequency) degenerates, so the
   regularity database uses benign-instance frequency instead of host frequency.
   This is a documented adaptation, not the literal NoDoze formula.
-- **W10 capture interleaving**: events from several sessions are merged and
-  `MSec` is not globally ordered; process lifetimes are reconstructed per PID
-  from `UniqueProcessKey`, which can still mis-associate events for a PID reused
-  across sessions. WS12 is the primary trace; W10 is the cross-dataset check.
+- **W10 raw order**: the JSONL file order is not monotone, but sorted
+  per-instance `start` times form a continuous ~28.6 h timeline (max gap
+  600 s). A temporal split by `start` is ordered (train max < val min < test
+  min). PID reuse across capture segments can still mis-associate events.
+  WS12 is the primary trace; W10 is the cross-dataset check.
 - **Label granularity**: `is_warn` labels process starts, not individual events;
   path labels inherit instance labels.
 - **Sandbox/simulation bias**: attacks were simulated on lab VMs; behaviour is
