@@ -163,8 +163,8 @@ Chain recall: WS12 5/5; W10 37/46 = 0.804.
 - `min_log` AUROC 0.987; frequency-only đã bắt được tín hiệu rarity.
 - Random path không giảm F1 vì gần như mọi path từ attack process đều liên quan.
 - Paper label victim program (phần lớn graph benign) — khác biệt cốt lõi.
-- Post-hoc victim-level: W10 56 victim, Prov recall **0.411**; WS12 chỉ 4
-  victim nên không ổn định.
+- Post-hoc victim-level: W10 56 victim, Prov recall **0.411**, balanced F1
+  0.554–0.759 tùy định nghĩa victim; WS12 chỉ 4 victim nên không ổn định.
 
 ---
 

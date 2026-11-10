@@ -369,6 +369,18 @@ WS12 chỉ có 4 benign ancestor nên metric không ổn định. Đây là **po
 approximation**, chưa retrain path selection/embedding cho victim unit; kết quả
 đầy đủ cần một victim-mode end-to-end (xem §7.2).
 
+Định nghĩa victim ảnh hưởng rất mạnh (W10, balanced ProvDetector):
+
+| Victim mode | Victims | Recall | F1 |
+|---|---:|---:|---:|
+| first-benign (first non-attack ancestor) | 56 | 0.411 | 0.554 |
+| immediate-parent | 77 | 0.519 | 0.650 |
+| chain-root | 46 | 0.652 | 0.759 |
+
+WS12 có 4 / 17 / 5 victim tương ứng; metric dao động mạnh và không nên dùng để
+kết luận. Vì vậy báo cáo **không chọn một định nghĩa victim duy nhất**; cần
+paper-aligned labeling (victim program thật) trước khi so sánh với paper.
+
 ### 5.7. Tín hiệu và nhiễu
 
 `signal-noise.md` cho thấy:

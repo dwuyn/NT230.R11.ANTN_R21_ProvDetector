@@ -76,8 +76,9 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
   threats-to-validity, cross-dataset, case study, signal/noise analysis.
 - Đã có seed variance + 95% CI, temporal, noise, cross-dataset, case study.
 - Đã có post-hoc victim-level (`experiments/victim_eval.py`,
-  `experiments/results/victim-level-*.md`): W10 56 victim, Prov recall 0.411;
-  WS12 chỉ 4 victim nên không ổn định.
+  `experiments/results/victim-level-*.md`): W10 56 victim (first-benign),
+  Prov recall 0.411, balanced F1 0.554; dao động 0.554–0.759 tùy định nghĩa
+  victim. WS12 chỉ 4 victim nên không ổn định.
 - Kết luận: **Đạt**; đã có CI và báo cáo tổng hợp (`docs/report.md`).
 
 ### HM5 — Tái lập, đạo đức, trình bày (0.5)

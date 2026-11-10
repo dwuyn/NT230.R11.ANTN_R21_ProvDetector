@@ -28,10 +28,12 @@
   label. A benign parent that spawns a malicious child is still evaluated as
   benign, while the child is its own positive instance.
 - Post-hoc victim-level relabeling is available in
-  `experiments/victim_eval.py` / `experiments/results/victim-level-*.md`. It
-  uses the first benign ancestor as victim; on WS12 this yields only 4 victims,
-  so victim-level WS12 metrics are not stable. W10 has 56 victims and shows the
-  expected degradation (ProvDetector recall 0.411).
+  `experiments/victim_eval.py` / `experiments/results/victim-level-*.md`. The
+  first-benign definition yields only 4 WS12 victims and 56 W10 victims; W10
+  ProvDetector recall is 0.411. Results are sensitive to the victim definition
+  (W10 balanced F1 0.554 / 0.650 / 0.759 for first-benign / immediate-parent /
+  chain-root), so a paper-aligned victim label is required before comparing
+  with the paper.
 - Benign instances inside `anomaly.json` are test negatives; this makes the
   test stream realistic but also means threshold calibration on
   `benign.json` can shift when applied to a different workload mix.

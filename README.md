@@ -95,10 +95,11 @@ F1=0.974.
   `robustness.md` (temporal/noise/K), `ubuntu.md` (heuristic-label Linux).
 - Cross-check ProvNinja: `experiments/results/provninja-check.json`.
 - Error analysis: `docs/error-analysis.md`.
-- Victim-level post-hoc (`experiments/victim_eval.py`): W10 có 56 victim;
-  ProvDetector full F1 0.189 / recall 0.411, anomaly-score F1 0.194,
-  frequency-only F1 0.175. WS12 chỉ có 4 victim nên không ổn định.
-  Chi tiết: `experiments/results/victim-level-*.md`.
+- Victim-level post-hoc (`experiments/victim_eval.py`): W10 56 victim
+  (first-benign), ProvDetector full F1 0.189 / recall 0.411; balanced F1
+  0.554. Định nghĩa victim làm F1 balanced dao động 0.554–0.759
+  (first-benign / immediate-parent / chain-root). WS12 chỉ có 4 victim nên
+  không ổn định. Chi tiết: `experiments/results/victim-level-*.md`.
 
 ## Docker
 
