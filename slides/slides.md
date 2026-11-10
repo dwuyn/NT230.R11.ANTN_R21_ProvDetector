@@ -146,8 +146,9 @@ Freq **0.915 ± 0.021** (0.890–0.941) → CI chồng lấn.
 
 ## Error analysis
 
-**FP:** rare-but-benign của process hợp lệ — `NGenTask`, `svchost`,
-`postgres`, `DllHost`, `pgAdmin`, Chrome utility.
+**FP:** rare-but-benign của process hợp lệ — WS12: `taskhost`, `taskeng`,
+`NGenTask`, `wmiprvse`; W10: `svchost`, `RuntimeBroker`, `pgAdmin4`,
+`taskhostw`.
 
 **FN:** short trace, mimicry, missing-telemetry (`rundll32`), under-threshold.
 
@@ -162,13 +163,16 @@ Chain recall: WS12 5/5; W10 37/46 = 0.804.
 - `min_log` AUROC 0.987; frequency-only đã bắt được tín hiệu rarity.
 - Random path không giảm F1 vì gần như mọi path từ attack process đều liên quan.
 - Paper label victim program (phần lớn graph benign) — khác biệt cốt lõi.
+- Post-hoc victim-level: W10 56 victim, Prov recall **0.411**; WS12 chỉ 4
+  victim nên không ổn định.
 
 ---
 
 ## Giới hạn và đạo đức
 
 - Schema thiếu memory/registry/command-line; injection thuần vô hình.
-- Single-host, capture ngắn; W10 MSec không đơn điệu.
+- Single-host, capture ngắn; W10 raw order không monotone nhưng sorted
+  `start` cho temporal split hợp lệ (đã verify).
 - Ubuntu labels heuristic (19 positive).
 - Chỉ ingest trace công bố; **không chạy malware**, không C2.
 - License: PKU-ASAL research-only MIT; ProvNinja BSD-3-Clause.

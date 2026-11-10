@@ -17,16 +17,21 @@
   containing an edge) degenerates to one host, so the regularity score uses
   benign-instance frequency instead of host frequency. This is a documented
   adaptation, not the literal NoDoze formula.
-- W10 merges several capture sessions and its `MSec` values are not globally
-  monotone. Lifetimes are reconstructed per PID from `UniqueProcessKey`; a PID
-  reused across sessions can still mis-associate events. WS12 is the primary
-  trace; W10 is the secondary/cross-dataset check.
+- W10 merges several capture sessions and the raw JSONL order is not monotone,
+  but sorted per-instance `start` times form a continuous ~28.6 h timeline; a
+  temporal split by `start` is ordered. PID reuse across sessions can still
+  mis-associate events. WS12 is the primary trace; W10 is the secondary cue.
 
 ## 2. Labels
 
 - `is_warn` labels process starts, not events; a path inherits its instance
   label. A benign parent that spawns a malicious child is still evaluated as
   benign, while the child is its own positive instance.
+- Post-hoc victim-level relabeling is available in
+  `experiments/victim_eval.py` / `experiments/results/victim-level-*.md`. It
+  uses the first benign ancestor as victim; on WS12 this yields only 4 victims,
+  so victim-level WS12 metrics are not stable. W10 has 56 victims and shows the
+  expected degradation (ProvDetector recall 0.411).
 - Benign instances inside `anomaly.json` are test negatives; this makes the
   test stream realistic but also means threshold calibration on
   `benign.json` can shift when applied to a different workload mix.

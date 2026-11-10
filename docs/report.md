@@ -294,6 +294,11 @@ Diễn giải:
 0.915 / 0.942; frequency 0.935. Chênh lệch nằm trong seed spread, không có
 drift đo được ở granularity này.
 
+**W10 temporal:** raw JSONL order không monotone, nhưng sorted per-instance
+`start` cho timeline liên tục ~28.6 h và split ordered (train max < val min <
+test min). Full metric run được đưa vào `kaggle/run_experiments.sh` để chạy trên
+Kaggle, không chạy local.
+
 **Noise injection (path replacement):**
 
 | Noise | Prov F1 | Prov P | Prov R | Prov FPR | Prov AUROC |
@@ -341,7 +346,30 @@ load không có memory/registry edge), under-threshold (1–2 outlier path).
 W10 FN tập trung ở `powershell`, `netsh`, `python`/`py`, `cscript`,
 `rundll32`. Không có FP/FN nào rơi ngoài 4 nhóm label book.
 
-### 5.6. Tín hiệu và nhiễu
+### 5.6. Victim-level post-hoc (first benign ancestor)
+
+Paper đánh giá **victim program**, còn PKU label **attack process**. Để có ước
+lượng đầu tiên mà không rerun pipeline, `experiments/victim_eval.py` relabel
+post-hoc: mỗi malicious instance leo parent chain tới **instance benign đầu
+tiên** (first non-attack ancestor); negative là benign test + anomaly instance
+label 0 không có malicious descendant và không bị tainted.
+
+| Dataset | Victims | Method | P | R | F1 | FPR |
+|---|---:|---|---:|---:|---:|---:|
+| WS12 | 4 | ProvDetector (balanced) | 0.800 | 1.000 | 0.889 | 0.250 |
+| WS12 | 4 | Anomaly-score (balanced) | 0.800 | 1.000 | 0.889 | 0.250 |
+| W10 | 56 | ProvDetector (full) | 0.123 | 0.411 | 0.189 | 0.061 |
+| W10 | 56 | ProvDetector (balanced) | 0.852 | 0.411 | 0.554 | 0.071 |
+| W10 | 56 | Anomaly-score (full) | 0.108 | 1.000 | 0.194 | 0.172 |
+| W10 | 56 | Frequency-only (full) | 0.096 | 0.946 | 0.175 | 0.185 |
+
+Diễn giải: victim-level khó hơn attack-process rõ rệt. W10 ProvDetector chỉ
+recall 0.411; frequency-only/anomaly-score bắt gần hết victim nhưng FPR cao.
+WS12 chỉ có 4 benign ancestor nên metric không ổn định. Đây là **post-hoc
+approximation**, chưa retrain path selection/embedding cho victim unit; kết quả
+đầy đủ cần một victim-mode end-to-end (xem §7.2).
+
+### 5.7. Tín hiệu và nhiễu
 
 `signal-noise.md` cho thấy:
 
@@ -356,7 +384,7 @@ W10 FN tập trung ở `powershell`, `netsh`, `python`/`py`, `cscript`,
 feature deployable. Tín hiệu thật là tổ hợp rare START chain + rare file/socket
 sink; benign graph vẫn giữ common-edge core, nên frequency-only cũng mạnh.
 
-### 5.7. Overhead
+### 5.8. Overhead
 
 | Train → Test | Runtime (s) | Train path | Test benign path | Anomaly path |
 |---|---:|---:|---:|---:|
@@ -386,7 +414,7 @@ Chi phí chính là Doc2Vec inference (100 epoch/path) và LOF scoring; path
 selection rẻ vì terminal edge được chấm trực tiếp. W10 nặng hơn vì có 58k
 train path và 46k test path.
 
-### 5.8. Threats to validity
+### 5.9. Threats to validity
 
 - **Construct:** schema thiếu memory/registry/command-line; graph depth 2 và
   edge cap 40k là lựa chọn kỹ thuật.
@@ -413,6 +441,13 @@ make w10            # W10 -> W10
 make cross          # W10 -> WS12 và WS12 -> W10
 make check          # leakage check trên cache
 make variance       # 5-seed mean/std/95% CI
+
+# Hoặc container (data mount khi chạy experiment)
+docker build -t r21-provdetector .
+docker run --rm r21-provdetector
+
+# Experiment nặng: chạy trên Kaggle, không dùng local
+# xem kaggle/README.md; push kaggle/r21_provdetector.ipynb với GPU T4 x2
 ```
 
 Kết quả: `experiments/results/*.json`, `*_predictions.csv`;
@@ -437,8 +472,8 @@ cùng metric (runtime có thể lệch).
 | 1. Đối tượng & RQ | `docs/threat-model.md`, `docs/label-book.md`, §2 báo cáo |
 | 2. Tái lập phương pháp | `src/`, `experiments/protocol.md`, `experiments/results/main-table.md`, §3 |
 | 3. Dataset | `docs/data-card.md`, `data/manifest.csv`, `experiments/results/duplicate-check.json`, §4 |
-| 4. Thực nghiệm & phân tích | `experiments/results/` (main, ablation, robustness, seed-variance, confusion, error-analysis), `docs/limitations.md`, §5 |
-| 5. Tái lập / đạo đức / trình bày | `README.md`, `environment.lock`, `docs/checksums.md`, `docs/vm-notes.md`, `slides/slides.md`, §6 |
+| 4. Thực nghiệm & phân tích | `experiments/results/` (main, ablation, robustness, seed-variance, confusion, error-analysis, victim-level), `docs/limitations.md`, §5 |
+| 5. Tái lập / đạo đức / trình bày | `README.md`, `environment.lock`, `Dockerfile`, `docs/checksums.md`, `docs/vm-notes.md`, `slides/slides.md`, §6 |
 
 ### 6.4. Venue note
 
@@ -466,8 +501,10 @@ nhận). Báo cáo dùng đúng venue 2020; ghi chú sai lệch trong
 
 ### 7.2. Hướng phát triển
 
-1. **Victim-level evaluation**: dùng process nạn nhân (parent của attack
-   process) làm đơn vị, gần paper hơn; đây là thí nghiệm có giá trị nhất.
+1. **Victim-level evaluation end-to-end**: đã có post-hoc estimate
+   (`experiments/victim_eval.py`, §5.6); bước tiếp theo là retrain path
+   selection/embedding với victim instance làm đơn vị, thay vì relabel kết quả
+   attack-process.
 2. **Program-level profile** thay vì instance-level để giảm FP updater/daemon.
 3. Thêm registry/memory telemetry cho DLL sideload / injection.
 4. CI nhiều seed hơn và temporal W10 (khi xử lý được MSec không đơn điệu).
