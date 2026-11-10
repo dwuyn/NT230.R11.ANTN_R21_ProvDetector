@@ -103,7 +103,7 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 
 1. [x] `docs/report.md` theo đúng 5 hạng mục + bảng cross-ref artifact.
 2. [x] `slides/slides.md` 15 slide + hướng dẫn render.
-3. [x] Container (`Dockerfile`, `.dockerignore`) — build + 14 test pass.
+3. [x] Container (`Dockerfile`, `.dockerignore`) — build + 16 test pass.
 4. [x] Temporal W10 split đã verify ordered; full metric chạy trên Kaggle
    runner (`kaggle/run_experiments.sh`), không chạy local.
 

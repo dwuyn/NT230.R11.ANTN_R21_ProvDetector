@@ -31,7 +31,7 @@ NDSS 2020 (DOI 10.14722/ndss.2020.24167).
 ```bash
 make setup          # uv venv 3.12 + pip install -r requirements.txt
 make env            # in phiên bản, kiểm tra pin
-make test           # 14 unit test
+make test           # 16 unit test
 make ingest         # parse 4 Windows JSONL -> data/clean/*.parquet
 make ubuntu         # parse Ubuntu Sysdig (10.5 GB, ~4 phút)
 make ws12           # experiment WS12 -> WS12
@@ -108,14 +108,14 @@ chạy experiment:
 
 ```bash
 docker build -t r21-provdetector .
-docker run --rm r21-provdetector                  # 14 unit tests
+docker run --rm r21-provdetector                  # 16 unit tests
 docker run --rm -v "$PWD/data:/app/data" r21-provdetector \
   python -m src.experiment --train WS12 --test WS12
 ```
 
-## Kaggle GPU
+## Kaggle GPU (optional)
 
-Không chạy experiment nặng trên máy local. Dùng notebook
+Local là mặc định cho đồ án này. Notebook Kaggle chỉ dùng khi cần offload;
 `kaggle/r21_provdetector.ipynb`:
 
 1. Upload private dataset `pku-asal-windows` (cây `pku/SimulatedW10` +

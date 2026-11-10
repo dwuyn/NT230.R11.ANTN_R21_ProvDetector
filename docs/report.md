@@ -446,7 +446,7 @@ train path và 46k test path.
 ```bash
 make setup          # uv venv 3.12 + pinned requirements
 make env            # ENV OK
-make test           # 14 passed
+make test           # 16 passed
 make ingest         # Windows ETW -> data/clean/*.parquet
 make ws12           # WS12 -> WS12
 make w10            # W10 -> W10
@@ -458,7 +458,7 @@ make variance       # 5-seed mean/std/95% CI
 docker build -t r21-provdetector .
 docker run --rm r21-provdetector
 
-# Experiment nặng: chạy trên Kaggle, không dùng local
+# Local là mặc định; Kaggle runner chỉ optional khi cần offload
 # xem kaggle/README.md; push kaggle/r21_provdetector.ipynb với GPU T4 x2
 ```
 

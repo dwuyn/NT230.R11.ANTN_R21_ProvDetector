@@ -193,7 +193,7 @@ make clean-cache    # Purges experiments/results/cache/ pickle files
   - `tests/test_leakage.py`: Instance disjointness assertions (`assert_disjoint`) and signature overlap accounting.
   - `tests/test_experiment.py`: Chronological ordering in temporal split and malicious-only targeting in noise replacement.
 - **Pre-commit Checklist**:
-  1. `make test` passes (14/14 tests).
+  1. `make test` passes (16/16 tests).
   2. `make env` returns `ENV OK`.
   3. `uvx ruff check .` returns `All checks passed!`.
   4. `make check` confirms zero instance leakage between train and validation caches.
