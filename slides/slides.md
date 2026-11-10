@@ -137,6 +137,8 @@ Freq **0.915 ± 0.021** (0.890–0.941) → CI chồng lấn.
 ## Robustness và cross-dataset
 
 - Temporal WS12: F1 0.905 / AUROC 0.942 ≈ random 0.915 / 0.942.
+- Temporal W10: Prov F1 0.652 / AUROC 0.750 (random 0.779 / 0.807);
+  freq F1 0.866 / AUROC 0.865.
 - Noise 25/50/75/90%: recall 1.000 → 0.791 → 0.767 → 0.535.
 - Cross-dataset yếu: W10→WS12 path AUROC **0.363**;
   WS12→W10 AUROC 0.572, FPR **0.963**.

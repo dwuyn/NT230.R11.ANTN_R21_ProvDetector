@@ -9,6 +9,15 @@
 
 Temporal split sorts instances by `start`; train max start < val min start < test min start (verified). The test sets differ (instance overlap 3216/3697), but the metrics are within seed variance.
 
+### W10
+
+| Split | Prov F1 | Prov FPR | Prov AUROC | Freq F1 | Freq AUROC |
+|---|---|---|---|---|---|
+| random | 0.779 | 0.199 | 0.807 | 0.854 | 0.863 |
+| temporal | 0.652 | 0.125 | 0.750 | 0.866 | 0.865 |
+
+W10 sorted `start` also gives ordered boundaries (train max < val min < test min; continuous ~28.6 h timeline). Temporal split hurts the embedding detector (F1 0.779 → 0.652, recall 0.765 → 0.544) while frequency-only stays stable (0.854 → 0.866), consistent with embedding drift under workload shift.
+
 ## 2. Noise injection (path-level replacement, WS12, K=20)
 
 | Noise | Prov F1 | Prov P | Prov R | Prov FPR | Prov AUROC |

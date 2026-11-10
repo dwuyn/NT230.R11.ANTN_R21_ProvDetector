@@ -296,8 +296,10 @@ drift đo được ở granularity này.
 
 **W10 temporal:** raw JSONL order không monotone, nhưng sorted per-instance
 `start` cho timeline liên tục ~28.6 h và split ordered (train max < val min <
-test min). Full metric run được đưa vào `kaggle/run_experiments.sh` để chạy trên
-Kaggle, không chạy local.
+test min). Kết quả: ProvDetector F1 0.652 / AUROC 0.750 / recall 0.544 (random:
+0.779 / 0.807 / 0.765); frequency-only F1 0.866 / AUROC 0.865 (random: 0.854 /
+0.863). Temporal split làm embedding detector giảm rõ, frequency-only ổn định —
+phù hợp với drift của embedding theo workload.
 
 **Noise injection (path replacement):**
 
@@ -450,6 +452,7 @@ make test           # 16 passed
 make ingest         # Windows ETW -> data/clean/*.parquet
 make ws12           # WS12 -> WS12
 make w10            # W10 -> W10
+make temporal-w10   # W10 temporal split
 make cross          # W10 -> WS12 và WS12 -> W10
 make check          # leakage check trên cache
 make variance       # 5-seed mean/std/95% CI

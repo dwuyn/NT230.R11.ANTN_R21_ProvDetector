@@ -63,8 +63,8 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 
 - Có: manifest + SHA-256, data card, schema, label guide, duplicate audit,
   leakage control, cross-dataset split, license/ethics.
-- Đã có temporal WS12; W10 temporal split đã verify ordered (sorted `start`),
-  full metric chạy qua `kaggle/run_experiments.sh`.
+- Đã có temporal WS12 và W10 (W10: Prov F1 0.652 / AUROC 0.750; frequency
+  F1 0.866 / AUROC 0.865; split ordered).
 - Đã có metric Ubuntu heuristic (`experiments/results/ubuntu.md`): Prov F1
   0.174, frequency 0.625, anomaly-score 0.686; 19 positive.
 - Thiếu: temporal cho W10 (MSec không đơn điệu).
@@ -104,8 +104,8 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 1. [x] `docs/report.md` theo đúng 5 hạng mục + bảng cross-ref artifact.
 2. [x] `slides/slides.md` 15 slide + hướng dẫn render.
 3. [x] Container (`Dockerfile`, `.dockerignore`) — build + 16 test pass.
-4. [x] Temporal W10 split đã verify ordered; full metric chạy trên Kaggle
-   runner (`kaggle/run_experiments.sh`), không chạy local.
+4. [x] Temporal W10 đã chạy local: split ordered; ProvDetector F1 0.652 /
+   AUROC 0.750, frequency-only F1 0.866 / AUROC 0.865.
 
 ## 5. Kết luận
 

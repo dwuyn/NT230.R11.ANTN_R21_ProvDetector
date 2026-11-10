@@ -36,6 +36,7 @@ make ingest         # parse 4 Windows JSONL -> data/clean/*.parquet
 make ubuntu         # parse Ubuntu Sysdig (10.5 GB, ~4 phút)
 make ws12           # experiment WS12 -> WS12
 make w10            # experiment W10  -> W10
+make temporal-w10   # W10 temporal split
 make cross          # W10 -> WS12 và WS12 -> W10
 make check          # leakage check trên cache
 make variance       # 5-seed mean/std/95% CI

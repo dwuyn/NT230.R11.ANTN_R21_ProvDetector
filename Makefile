@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 UV := uv
 
-.PHONY: setup env test ingest ws12 w10 cross check variance clean-cache
+.PHONY: setup env test ingest ws12 w10 temporal-w10 cross check variance clean-cache
 
 setup:
 	$(UV) venv --python 3.12 .venv
@@ -21,6 +21,9 @@ ws12:
 
 w10:
 	$(PY) -m src.experiment --train W10 --test W10
+
+temporal-w10:
+	$(PY) -m src.experiment --train W10 --test W10 --split temporal
 
 ubuntu:
 	bash scripts/ingest_ubuntu.sh
