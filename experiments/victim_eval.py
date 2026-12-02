@@ -22,62 +22,18 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from src.labels import chain_root as _chain_root
+from src.labels import clean_negative_ids
+from src.labels import first_benign as _first_benign
 from src.util.metrics import binary_metrics
 
 DECISION_METHODS = ["provdetector", "rule", "whitelist", "anomaly_score"]
 SEED = 20261025
-
-
-def _children(instances: pd.DataFrame) -> dict[int, list[int]]:
-    result: dict[int, list[int]] = defaultdict(list)
-    for child, parent in instances["parent"].items():
-        if int(parent) >= 0:
-            result[int(parent)].append(int(child))
-    return result
-
-
-def _descendants(instance: int, children: dict[int, list[int]], depth: int = 2) -> set[int]:
-    result: set[int] = set()
-    frontier = [int(instance)]
-    for _ in range(depth):
-        next_frontier: list[int] = []
-        for parent in frontier:
-            for child in children.get(parent, []):
-                result.add(child)
-                next_frontier.append(child)
-        frontier = next_frontier
-    return result
-
-
-def _first_benign(instance: int, instances: pd.DataFrame) -> int | None:
-    current = int(instance)
-    for _ in range(32):
-        parent = int(instances.loc[current, "parent"])
-        if parent < 0 or parent not in instances.index:
-            return None
-        current = parent
-        if int(instances.loc[current, "label"]) == 0:
-            return current
-    return None
-
-
-def _chain_root(instance: int, instances: pd.DataFrame) -> int | None:
-    current = int(instance)
-    for _ in range(32):
-        parent = int(instances.loc[current, "parent"])
-        if parent < 0 or parent not in instances.index:
-            return current
-        name = str(instances.loc[parent, "name"])
-        if not name or name == "unknown":
-            return current
-        current = parent
-    return current
 
 
 def _victims(malicious: list[int], instances: pd.DataFrame, mode: str) -> set[int]:
@@ -130,20 +86,14 @@ def main() -> int:
 
     malicious = [int(i) for i in instances.index[instances["label"] == 1]]
     victims = _victims(malicious, instances, args.victim_mode)
-    children = _children(instances)
 
     # Benign test rows from the benign trace.
     benign = pred[(pred["split"] == "benign") & (pred["label"] == 0)].copy()
-    # Anomaly-trace negatives: label 0, not a victim, no malicious descendant.
+    # Anomaly-trace negatives: label 0, not a victim, and no malicious
+    # descendant/ancestor within the depth-2 graph.
     anomaly = pred[(pred["split"] == "anomaly") & (pred["label"] == 0)].copy()
-    tainted: set[int] = set()
-    for instance in malicious:
-        tainted.update(_descendants(instance, children, depth=2))
-    anomaly = anomaly[
-        (~anomaly["instance"].isin(victims))
-        & (~anomaly["instance"].isin(tainted))
-        & (~anomaly["instance"].isin(malicious))
-    ]
+    clean = clean_negative_ids(instances, victims, depth=2)
+    anomaly = anomaly[anomaly["instance"].isin(clean)]
 
     positives = pred[(pred["split"] == "anomaly") & (pred["instance"].isin(victims))].copy()
     if positives.empty:

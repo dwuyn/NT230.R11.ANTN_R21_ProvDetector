@@ -36,6 +36,7 @@ def select_paths(
     max_len: int = 5,
     beam: int = 300,
     max_expansions: int = 50_000,
+    depth: int = 2,
 ) -> list[SelectedPath]:
     """Keep the K rarest time-respecting paths from the instance root.
 
@@ -46,7 +47,7 @@ def select_paths(
     process chains, which in these traces are short
     (victim -> shell -> payload).
     """
-    graph = trace.edges(instance)
+    graph = trace.edges(instance, depth=depth)
     root = graph.root
     adjacency = _adjacency(trace, graph)
     if not adjacency.get(root):
@@ -81,7 +82,7 @@ def select_paths(
         (0.0, root, -(2**62), (root,), ())
     ]
 
-    for depth in range(1, max_len + 1):
+    for hop in range(1, max_len + 1):
         next_states = []
         for log_rarity, node, last_ts, path_nodes, path_edges in states:
             outgoing = [(ts, dst, rel) for ts, dst, rel in adjacency.get(node, ()) if ts > last_ts]
@@ -101,7 +102,7 @@ def select_paths(
             terminal.sort(key=lambda item: item[0])
             for new_log, new_nodes, new_edges in terminal[:k]:
                 offer(new_log, new_nodes, new_edges)
-            if depth < max_len:
+            if hop < max_len:
                 continuing.sort(key=lambda item: item[0])
                 next_states.extend(continuing[:beam])
                 expansions += min(len(continuing), beam)
@@ -138,10 +139,13 @@ def select_for_instances(
     db: FrequencyDB,
     k: int = 20,
     max_len: int = 5,
+    depth: int = 2,
 ) -> dict[int, list[SelectedPath]]:
     result = {}
     for index, instance in enumerate(instances):
-        result[int(instance)] = select_paths(trace, int(instance), db, k=k, max_len=max_len)
+        result[int(instance)] = select_paths(
+            trace, int(instance), db, k=k, max_len=max_len, depth=depth
+        )
     return result
 
 
@@ -151,12 +155,13 @@ def sample_paths(
     k: int = 20,
     max_len: int = 5,
     rng=None,
+    depth: int = 2,
 ) -> list[SelectedPath]:
     """Random time-respecting paths from the root (ablation: no path selection)."""
     import random
 
     rng = rng or random.Random(0)
-    graph = trace.edges(instance)
+    graph = trace.edges(instance, depth=depth)
     adjacency = _adjacency(trace, graph)
     root = graph.root
     if not adjacency.get(root):
