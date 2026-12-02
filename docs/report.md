@@ -348,7 +348,7 @@ load không có memory/registry edge), under-threshold (1–2 outlier path).
 W10 FN tập trung ở `powershell`, `netsh`, `python`/`py`, `cscript`,
 `rundll32`. Không có FP/FN nào rơi ngoài 4 nhóm label book.
 
-### 5.6. Victim-level post-hoc (first benign ancestor)
+### 5.6. Victim-level evaluation (post-hoc + end-to-end depth 5)
 
 Paper đánh giá **victim program**, còn PKU label **attack process**. Để có ước
 lượng đầu tiên mà không rerun pipeline, `experiments/victim_eval.py` relabel
@@ -362,14 +362,14 @@ label 0 không có malicious descendant và không bị tainted.
 | WS12 | 4 | Anomaly-score (balanced) | 0.800 | 1.000 | 0.889 | 0.250 |
 | W10 | 56 | ProvDetector (full) | 0.123 | 0.411 | 0.189 | 0.061 |
 | W10 | 56 | ProvDetector (balanced) | 0.852 | 0.411 | 0.554 | 0.071 |
-| W10 | 56 | Anomaly-score (full) | 0.108 | 1.000 | 0.194 | 0.172 |
-| W10 | 56 | Frequency-only (full) | 0.096 | 0.946 | 0.175 | 0.185 |
+| W10 | 56 | Anomaly-score (full) | 0.108 | 1.000 | 0.195 | 0.171 |
+| W10 | 56 | Frequency-only (full) | 0.097 | 0.946 | 0.176 | 0.184 |
 
 Diễn giải: victim-level khó hơn attack-process rõ rệt. W10 ProvDetector chỉ
 recall 0.411; frequency-only/anomaly-score bắt gần hết victim nhưng FPR cao.
-WS12 chỉ có 4 benign ancestor nên metric không ổn định. Đây là **post-hoc
-approximation**, chưa retrain path selection/embedding cho victim unit; kết quả
-đầy đủ cần một victim-mode end-to-end (xem §7.2).
+WS12 chỉ có 4 benign ancestor nên metric không ổn định. Bảng trên là **post-hoc
+approximation**; phần end-to-end depth 5 bên dưới retrain path selection và
+embedding cho victim unit.
 
 Định nghĩa victim ảnh hưởng rất mạnh (W10, balanced ProvDetector):
 
@@ -382,6 +382,14 @@ approximation**, chưa retrain path selection/embedding cho victim unit; kết q
 WS12 có 4 / 17 / 5 victim tương ứng; metric dao động mạnh và không nên dùng để
 kết luận. Vì vậy báo cáo **không chọn một định nghĩa victim duy nhất**; cần
 paper-aligned labeling (victim program thật) trước khi so sánh với paper.
+
+**End-to-end victim-mode, W10, graph depth 5** (`experiments/victim_mode.py`;
+`experiments/results/victim-mode-W10-d5.md`): 56 victim, 1.490 clean negative;
+ProvDetector full F1 0.208 / balanced F1 0.550 / recall 0.393; anomaly-score
+full F1 0.377 / balanced F1 0.991 / recall 1.000. So với end-to-end depth 2,
+tăng depth **không cải thiện** ProvDetector (0.575 → 0.550) nhưng giúp
+anomaly-score rất mạnh (balanced 0.918 → 0.991; full 0.195 → 0.377). Nút thắt
+nằm ở embedding/LOF, không phải độ sâu graph.
 
 ### 5.7. Tín hiệu và nhiễu
 
@@ -448,7 +456,7 @@ train path và 46k test path.
 ```bash
 make setup          # uv venv 3.12 + pinned requirements
 make env            # ENV OK
-make test           # 16 passed
+make test           # 18 passed
 make ingest         # Windows ETW -> data/clean/*.parquet
 make ws12           # WS12 -> WS12
 make w10            # W10 -> W10
@@ -469,8 +477,9 @@ Kết quả: `experiments/results/*.json`, `*_predictions.csv`;
 bảng tổng hợp: `experiments/results/main-table.md`.
 Môi trường pin: `requirements.txt`, `environment.lock`; seed in
 `scripts/seed.sh`, `config.yaml`. Các số liệu chính trong báo cáo được sinh lại
-bằng code hiện tại; Doc2Vec chạy `workers=1` và seed cố định, nên chạy lại cho
-cùng metric (runtime có thể lệch).
+bằng code hiện tại; Doc2Vec chạy `workers=1` và seed cố định, nên **instance-level
+metric tái lập** (clean-room Docker: balanced F1 0.915). Path-level counts có thể
+lệch nhỏ giữa Python patch versions; xem `docs/independent-verification.md`.
 
 ### 6.2. An toàn và đạo đức
 
@@ -488,7 +497,7 @@ cùng metric (runtime có thể lệch).
 | 2. Tái lập phương pháp | `src/`, `experiments/protocol.md`, `experiments/results/main-table.md`, §3 |
 | 3. Dataset | `docs/data-card.md`, `data/manifest.csv`, `experiments/results/duplicate-check.json`, §4 |
 | 4. Thực nghiệm & phân tích | `experiments/results/` (main, ablation, robustness, seed-variance, confusion, error-analysis, victim-level), `docs/limitations.md`, §5 |
-| 5. Tái lập / đạo đức / trình bày | `README.md`, `environment.lock`, `Dockerfile`, `docs/checksums.md`, `docs/vm-notes.md`, `slides/slides.md`, §6 |
+| 5. Tái lập / đạo đức / trình bày | `README.md`, `environment.lock`, `Dockerfile`, `docs/checksums.md`, `docs/vm-notes.md`, `docs/independent-verification.md`, `slides/slides.md`, §6 |
 
 ### 6.4. Venue note
 
@@ -516,10 +525,10 @@ nhận). Báo cáo dùng đúng venue 2020; ghi chú sai lệch trong
 
 ### 7.2. Hướng phát triển
 
-1. **Victim-level evaluation end-to-end**: đã có post-hoc estimate
-   (`experiments/victim_eval.py`, §5.6); bước tiếp theo là retrain path
-   selection/embedding với victim instance làm đơn vị, thay vì relabel kết quả
-   attack-process.
+1. **Victim-level evaluation**: đã có post-hoc (`victim_eval.py`) và end-to-end
+   depth 5 (`victim_mode.py`); kết quả cho thấy graph depth không giúp LOF,
+   nhưng giúp path-rarity baseline. Bước tiếp theo là paper-aligned victim label
+   và thử embedding khác (ví dụ graph/path transformer) cho victim unit.
 2. **Program-level profile** thay vì instance-level để giảm FP updater/daemon.
 3. Thêm registry/memory telemetry cho DLL sideload / injection.
 4. CI nhiều seed hơn và temporal W10 (khi xử lý được MSec không đơn điệu).

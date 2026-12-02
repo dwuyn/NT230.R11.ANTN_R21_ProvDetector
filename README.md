@@ -31,7 +31,7 @@ NDSS 2020 (DOI 10.14722/ndss.2020.24167).
 ```bash
 make setup          # uv venv 3.12 + pip install -r requirements.txt
 make env            # in phiên bản, kiểm tra pin
-make test           # 16 unit test
+make test           # 18 unit test
 make ingest         # parse 4 Windows JSONL -> data/clean/*.parquet
 make ubuntu         # parse Ubuntu Sysdig (10.5 GB, ~4 phút)
 make ws12           # experiment WS12 -> WS12
@@ -100,7 +100,10 @@ F1=0.974.
   (first-benign), ProvDetector full F1 0.189 / recall 0.411; balanced F1
   0.554. Định nghĩa victim làm F1 balanced dao động 0.554–0.759
   (first-benign / immediate-parent / chain-root). WS12 chỉ có 4 victim nên
-  không ổn định. Chi tiết: `experiments/results/victim-level-*.md`.
+  không ổn định.
+- End-to-end victim-mode depth 5 (`experiments/victim_mode.py`): ProvDetector
+  balanced F1 0.550 (không cải thiện so với 0.575 ở depth 2), anomaly-score
+  0.991. Chi tiết: `experiments/results/victim-mode-W10-d5.md`.
 
 ## Docker
 
@@ -109,7 +112,7 @@ chạy experiment:
 
 ```bash
 docker build -t r21-provdetector .
-docker run --rm r21-provdetector                  # 16 unit tests
+docker run --rm r21-provdetector                  # 18 unit tests
 docker run --rm -v "$PWD/data:/app/data" r21-provdetector \
   python -m src.experiment --train WS12 --test WS12
 ```

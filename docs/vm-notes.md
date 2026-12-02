@@ -4,7 +4,7 @@
   tại: toàn bộ pipeline ingest trace ETW công bố.
 - `Dockerfile` dùng image `ghcr.io/astral-sh/uv:python3.12-bookworm-slim`;
   `docker build -t r21-provdetector .` và `docker run --rm r21-provdetector`
-  chạy 16 unit test. Data không nằm trong image; mount `data/` khi cần.
+  chạy 18 unit test. Data không nằm trong image; mount `data/` khi cần.
 - Dữ liệu thô tải về máy Linux (Python 3.12 venv); không có mẫu nhị phân, không
   có kết nối C2.
 - Nếu nhóm mở rộng sang tự thu Sysmon (tùy chọn, ngoài phạm vi run này):

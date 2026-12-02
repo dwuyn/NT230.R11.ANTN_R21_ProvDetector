@@ -84,8 +84,9 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 ### HM5 — Tái lập, đạo đức, trình bày (0.5)
 
 - Có: README, env lock, checksum, VM notes, test, hình, repo public, không
-  malware; `docs/report.md`, `slides/slides.md`, `Dockerfile`.
-- Còn khuyến nghị: người thứ 2 chạy lại từ README.
+  malware; `docs/report.md`, `slides/slides.md`, `Dockerfile`; clean-room
+  verification pass (`docs/independent-verification.md`, balanced F1 0.915).
+- Còn khuyến nghị: một người thứ hai chạy lại và ký xác nhận độc lập.
 - Kết luận: **Đạt**; mục còn lại là khuyến nghị, không chặn nộp.
 
 ## 3. Các tuyên bố cần tránh
@@ -103,9 +104,11 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 
 1. [x] `docs/report.md` theo đúng 5 hạng mục + bảng cross-ref artifact.
 2. [x] `slides/slides.md` 15 slide + hướng dẫn render.
-3. [x] Container (`Dockerfile`, `.dockerignore`) — build + 16 test pass.
+3. [x] Container (`Dockerfile`, `.dockerignore`) — build + 18 test pass.
 4. [x] Temporal W10 đã chạy local: split ordered; ProvDetector F1 0.652 /
    AUROC 0.750, frequency-only F1 0.866 / AUROC 0.865.
+5. [x] Clean-room verification (`scripts/independent_verify.sh`) pass:
+   balanced F1 0.915; người thứ hai chạy lại vẫn là khuyến nghị.
 
 ## 5. Kết luận
 

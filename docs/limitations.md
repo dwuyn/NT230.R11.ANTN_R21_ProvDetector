@@ -33,7 +33,10 @@
   ProvDetector recall is 0.411. Results are sensitive to the victim definition
   (W10 balanced F1 0.554 / 0.650 / 0.759 for first-benign / immediate-parent /
   chain-root), so a paper-aligned victim label is required before comparing
-  with the paper.
+  with the paper. End-to-end victim-mode at graph depth 5
+  (`experiments/victim_mode.py`, `victim-mode-W10-d5.md`) does not improve
+  ProvDetector (balanced F1 0.550 vs 0.575 at depth 2), but anomaly-score
+  improves sharply (balanced 0.918 → 0.991; full F1 0.195 → 0.377).
 - Benign instances inside `anomaly.json` are test negatives; this makes the
   test stream realistic but also means threshold calibration on
   `benign.json` can shift when applied to a different workload mix.
@@ -104,7 +107,10 @@
 - LOF path threshold calibrated to ≤5% instance FPR on benign validation; on
   a different workload mix this still produced 16–30% FPR on full test.
 - Seeds fixed; gensim 4.4.0, sklearn 1.5.2, numpy 1.26.4 pinned. Doc2vec
-  training is single-worker for determinism.
+  training is single-worker for determinism. Clean-room Docker (Python 3.12.12)
+  reproduces the WS12 instance-level balanced F1 0.915, but path-level FP counts
+  can drift slightly versus local Python 3.12.13; see
+  `docs/independent-verification.md`.
 
 ## 6. External validity
 
