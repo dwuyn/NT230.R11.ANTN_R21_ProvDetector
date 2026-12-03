@@ -67,8 +67,12 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
   F1 0.866 / AUROC 0.865; split ordered).
 - Đã có metric Ubuntu heuristic (`experiments/results/ubuntu.md`): Prov F1
   0.174, frequency 0.625, anomaly-score 0.686; 19 positive.
-- Thiếu: temporal cho W10 (MSec không đơn điệu).
-- Kết luận: **Đạt**; temporal W10 là gap còn lại.
+- Không có ground-truth victim program trong PKU-ASAL; audit
+  `docs/victim-label-audit.md`. Victim-level chỉ là proxy, không so sánh trực
+  tiếp với paper.
+- Không còn gap temporal: W10 split đã verify ordered và chạy metric.
+- Kết luận: **Đạt**; gap còn lại là victim ground truth (không có trong dataset,
+  đã audit).
 
 ### HM4 — Thực nghiệm, phân tích, phản biện (2.5)
 

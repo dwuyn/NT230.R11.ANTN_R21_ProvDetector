@@ -35,3 +35,11 @@ train hay tính metric.
 `tests/test_leakage.py`, `src/util/leakage.py`: instance disjoint giữa
 train/validation/test; báo cáo path-signature overlap (không dùng để chặn vì
 path phổ biến có thể lặp tự nhiên giữa các instance benign).
+
+## 5. Victim program label
+
+PKU-ASAL **không cung cấp ground-truth victim program**; chỉ có `is_warn` trên
+attack process. Vì vậy victim-level trong đồ án chỉ là proxy
+(`first-benign`, `immediate-parent`, `chain-root`) và được báo cáo như phân
+tích độ nhạy, không phải tái lập victim-unit của paper. Bằng chứng chi tiết:
+`docs/victim-label-audit.md`.

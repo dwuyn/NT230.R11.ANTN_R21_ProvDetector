@@ -101,9 +101,9 @@ F1=0.974.
   0.554. Định nghĩa victim làm F1 balanced dao động 0.554–0.759
   (first-benign / immediate-parent / chain-root). WS12 chỉ có 4 victim nên
   không ổn định.
-- End-to-end victim-mode depth 5 (`experiments/victim_mode.py`): ProvDetector
-  balanced F1 0.550 (không cải thiện so với 0.575 ở depth 2), anomaly-score
-  0.991. Chi tiết: `experiments/results/victim-mode-W10-d5.md`.
+- End-to-end victim-mode depth 2 vs 5 (3 seed): ProvDetector full F1
+  0.198 ± 0.010 → 0.197 ± 0.026 (không cải thiện); anomaly-score 0.282 → 0.400.
+  Chi tiết: `experiments/results/victim-mode-seed-variance.md`.
 
 ## Docker
 
@@ -149,6 +149,8 @@ Ubuntu đã parse với nhãn heuristic từ annotation gốc; chưa dùng cho m
 - `docs/R21-research-synthesis.md` — phân tích paper, dữ liệu, rubric.
 - `docs/R21-work-plan.md` — kế hoạch T00–T16.
 - `docs/threat-model.md`, `docs/label-book.md` — hạng mục 1.
+- `docs/victim-label-audit.md` — audit vì sao PKU-ASAL không có ground-truth
+  victim program; victim-level chỉ là proxy.
 - `docs/data-card.md`, `docs/checksums.md` — hạng mục 3.
 - `experiments/protocol.md` — protocol khóa.
 - `docs/limitations.md`, `docs/error-analysis.md`, `experiments/results/error-analysis-*.md` — hạng mục 4.

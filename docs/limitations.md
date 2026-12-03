@@ -27,16 +27,20 @@
 - `is_warn` labels process starts, not events; a path inherits its instance
   label. A benign parent that spawns a malicious child is still evaluated as
   benign, while the child is its own positive instance.
+- PKU-ASAL has **no ground-truth victim program label**; `is_warn` labels the
+  attack process, and the published annotations/attack_analysis only describe
+  commands/phases. Victim-level numbers are proxies, not a paper-aligned
+  victim-unit reproduction (`docs/victim-label-audit.md`).
 - Post-hoc victim-level relabeling is available in
   `experiments/victim_eval.py` / `experiments/results/victim-level-*.md`. The
   first-benign definition yields only 4 WS12 victims and 56 W10 victims; W10
   ProvDetector recall is 0.411. Results are sensitive to the victim definition
   (W10 balanced F1 0.554 / 0.650 / 0.759 for first-benign / immediate-parent /
   chain-root), so a paper-aligned victim label is required before comparing
-  with the paper. End-to-end victim-mode at graph depth 5
-  (`experiments/victim_mode.py`, `victim-mode-W10-d5.md`) does not improve
-  ProvDetector (balanced F1 0.550 vs 0.575 at depth 2), but anomaly-score
-  improves sharply (balanced 0.918 → 0.991; full F1 0.195 → 0.377).
+  with the paper. End-to-end victim-mode over 3 seeds does not improve
+  ProvDetector (depth 2 full F1 0.198 ± 0.010 vs depth 5 0.197 ± 0.026), but
+  anomaly-score improves (0.282 ± 0.160 → 0.400 ± 0.074). Balanced depth-2 CI
+  is very wide (0.269–1.008) because there are only 56 positives.
 - Benign instances inside `anomaly.json` are test negatives; this makes the
   test stream realistic but also means threshold calibration on
   `benign.json` can shift when applied to a different workload mix.

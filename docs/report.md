@@ -356,6 +356,12 @@ post-hoc: mỗi malicious instance leo parent chain tới **instance benign đ�
 tiên** (first non-attack ancestor); negative là benign test + anomaly instance
 label 0 không có malicious descendant và không bị tainted.
 
+**Audit nhãn:** PKU-ASAL **không có ground-truth victim program**; chỉ có
+`is_warn` trên attack process. Annotation (`occurTime`, `hostIp`, `pCommand`,
+`pFilePath`) và `attack_analysis.xls` cũng không có cột victim. Vì vậy đây là
+**proxy**, không phải victim-unit tái lập paper; xem
+`docs/victim-label-audit.md`.
+
 | Dataset | Victims | Method | P | R | F1 | FPR |
 |---|---:|---|---:|---:|---:|---:|
 | WS12 | 4 | ProvDetector (balanced) | 0.800 | 1.000 | 0.889 | 0.250 |
@@ -383,13 +389,22 @@ WS12 có 4 / 17 / 5 victim tương ứng; metric dao động mạnh và không n
 kết luận. Vì vậy báo cáo **không chọn một định nghĩa victim duy nhất**; cần
 paper-aligned labeling (victim program thật) trước khi so sánh với paper.
 
-**End-to-end victim-mode, W10, graph depth 5** (`experiments/victim_mode.py`;
-`experiments/results/victim-mode-W10-d5.md`): 56 victim, 1.490 clean negative;
-ProvDetector full F1 0.208 / balanced F1 0.550 / recall 0.393; anomaly-score
-full F1 0.377 / balanced F1 0.991 / recall 1.000. So với end-to-end depth 2,
-tăng depth **không cải thiện** ProvDetector (0.575 → 0.550) nhưng giúp
-anomaly-score rất mạnh (balanced 0.918 → 0.991; full 0.195 → 0.377). Nút thắt
-nằm ở embedding/LOF, không phải độ sâu graph.
+**End-to-end victim-mode, W10, graph depth 2 vs 5 (3 seed: 20261025, 1, 2)**:
+56 victim, clean negatives 1.490–1.787 tùy depth. Kết quả:
+
+| Method | Depth | Full F1 | Balanced F1 | Recall |
+|---|---:|---:|---:|---:|
+| ProvDetector | 2 | 0.198 ± 0.010 | 0.638 ± 0.149 | 0.500 |
+| ProvDetector | 5 | 0.197 ± 0.026 | 0.522 ± 0.032 | 0.369 |
+| Anomaly-score | 2 | 0.282 ± 0.160 | 0.927 ± 0.051 | 1.000 |
+| Anomaly-score | 5 | 0.400 ± 0.074 | 0.980 ± 0.027 | 1.000 |
+
+Tăng depth **không cải thiện** ProvDetector (full F1 0.198 → 0.197; balanced
+0.638 → 0.522, nhưng CI depth 2 rất rộng). Anomaly-score hưởng lợi rõ (full
+F1 0.282 → 0.400; balanced 0.927 → 0.980). Nút thắt nằm ở embedding/LOF,
+không phải độ sâu graph. Bảng single-seed và `t` sweep:
+`experiments/results/victim-mode-W10-d5.md`; variance:
+`experiments/results/victim-mode-seed-variance.md`.
 
 ### 5.7. Tín hiệu và nhiễu
 
@@ -493,9 +508,9 @@ lệch nhỏ giữa Python patch versions; xem `docs/independent-verification.md
 
 | Hạng mục | Artifact |
 |---|---|
-| 1. Đối tượng & RQ | `docs/threat-model.md`, `docs/label-book.md`, §2 báo cáo |
+| 1. Đối tượng & RQ | `docs/threat-model.md`, `docs/label-book.md`, `docs/victim-label-audit.md`, §2 |
 | 2. Tái lập phương pháp | `src/`, `experiments/protocol.md`, `experiments/results/main-table.md`, §3 |
-| 3. Dataset | `docs/data-card.md`, `data/manifest.csv`, `experiments/results/duplicate-check.json`, §4 |
+| 3. Dataset | `docs/data-card.md`, `docs/victim-label-audit.md`, `data/manifest.csv`, `experiments/results/duplicate-check.json`, §4 |
 | 4. Thực nghiệm & phân tích | `experiments/results/` (main, ablation, robustness, seed-variance, confusion, error-analysis, victim-level), `docs/limitations.md`, §5 |
 | 5. Tái lập / đạo đức / trình bày | `README.md`, `environment.lock`, `Dockerfile`, `docs/checksums.md`, `docs/vm-notes.md`, `docs/independent-verification.md`, `slides/slides.md`, §6 |
 
@@ -526,9 +541,10 @@ nhận). Báo cáo dùng đúng venue 2020; ghi chú sai lệch trong
 ### 7.2. Hướng phát triển
 
 1. **Victim-level evaluation**: đã có post-hoc (`victim_eval.py`) và end-to-end
-   depth 5 (`victim_mode.py`); kết quả cho thấy graph depth không giúp LOF,
-   nhưng giúp path-rarity baseline. Bước tiếp theo là paper-aligned victim label
-   và thử embedding khác (ví dụ graph/path transformer) cho victim unit.
+   depth 2/5 (`victim_mode.py`, 3 seed). Kết quả cho thấy graph depth không
+   giúp LOF, nhưng giúp path-rarity baseline. Bước tiếp theo cần **ground-truth
+   victim program**: hỏi tác giả PKU-ASAL hoặc tự thu lab trace có nhãn victim
+   (dataset public hiện không có; xem `docs/victim-label-audit.md`).
 2. **Program-level profile** thay vì instance-level để giảm FP updater/daemon.
 3. Thêm registry/memory telemetry cho DLL sideload / injection.
 4. CI nhiều seed hơn và temporal W10 (khi xử lý được MSec không đơn điệu).
