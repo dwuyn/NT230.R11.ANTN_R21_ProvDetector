@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 UV := uv
 
-.PHONY: setup env test ingest ws12 w10 temporal-w10 cross check variance victim-mode clean-cache
+.PHONY: setup env test ingest ws12 w10 temporal-w10 cross check variance victim-mode victim-seeds clean-cache
 
 setup:
 	$(UV) venv --python 3.12 .venv
@@ -41,6 +41,14 @@ variance:
 victim-mode:
 	PYTHONPATH=. $(PY) experiments/victim_mode.py --dataset W10 --depth 5 --seed 20261025 --victim-mode first-benign
 	PYTHONPATH=. $(PY) experiments/victim_mode.py --dataset W10 --depth 2 --seed 20261025 --victim-mode first-benign
+
+victim-seeds:
+	for seed in 1 2; do \
+	  for depth in 2 5; do \
+	    PYTHONPATH=. $(PY) experiments/victim_mode.py --dataset W10 --depth $$depth --seed $$seed --victim-mode first-benign; \
+	  done; \
+	done
+	PYTHONPATH=. $(PY) experiments/victim_seed_variance.py
 
 clean-cache:
 	rm -rf experiments/results/cache

@@ -277,7 +277,7 @@ def main() -> int:
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    json_path = out_dir / f"victim-mode-{args.dataset}-d{args.depth}.json"
+    json_path = out_dir / f"victim-mode-{args.dataset}-d{args.depth}-seed{args.seed}.json"
     json_path.write_text(json.dumps(results, indent=2))
     print(json.dumps(results, indent=2))
     return 0

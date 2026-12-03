@@ -1,5 +1,7 @@
 # Victim-mode end-to-end — W10, depth 2 vs 5
 
+- Seed: **20261025** (single-seed; multi-seed variance in
+  `victim-mode-seed-variance.md`).
 - Victim mode: `first-benign` (first non-attack ancestor).
 - Graph depth: benign train/val/test and victim/negative graphs rebuilt at the
   same depth.
