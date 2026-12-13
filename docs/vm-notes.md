@@ -12,6 +12,7 @@
   - Chỉ kịch bản marker vô hại; không payload phá hoại.
   - Sysmon Event ID 1/3/7/11/12/13/14/15/22 → map về schema `src/ingest/schema.py`.
 - Dung lượng đã dùng: ~2.7 GB JSON đã giải nén cho W10 + WS12; Ubuntu 10.5 GB
-  đã tải nhưng chưa giải nén/parse.
+  JSON đã giải nén và parse (`make ubuntu`, nhãn heuristic), metric phụ ở
+  `experiments/results/ubuntu.md`.
 - Không đưa `data/`, `.venv/`, `experiments/results/cache/` lên GitHub
   (`.gitignore`).

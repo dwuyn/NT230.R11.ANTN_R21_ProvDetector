@@ -3,8 +3,8 @@
 > Nguồn: `docs/source/NT230-FinaL-topics-final-v22.sept2026.xlsm`,
 > sheet `Research Track` dòng 25 (R21) và sheet `Research Track - Rubric`.
 > Audit ngày 2026-10-25, cập nhật 2026-11-10 sau khi hoàn tất T16.
-> Kết luận ngắn: **HM1–HM5 đã có artifact tương ứng**; các việc còn lại là
-> khuyến nghị (container, người thứ 2 chạy lại, temporal W10), không chặn nộp.
+> Kết luận ngắn: **HM1–HM5 đã có artifact tương ứng**; container và temporal
+> W10 đã xong; việc còn lại (người thứ 2 chạy lại) là khuyến nghị, không chặn nộp.
 
 ## 1. Yêu cầu đề tài R21
 
@@ -118,5 +118,6 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 
 Đồ án đã có **pipeline thật, dữ liệu thật, kết quả thật, phân tích lỗi thật**.
 HM1–HM5 đều có artifact tương ứng; report và slide đã hoàn tất, CI 5 seed đã
-có. Các việc còn lại (container, người thứ 2 chạy lại, temporal W10) là
-khuyến nghị. Không có artifact nguy hiểm hoặc dữ liệu cá nhân trong repo.
+có; container và temporal W10 đã xong. Việc còn lại duy nhất (người thứ 2 chạy
+lại độc lập) là khuyến nghị. Không có artifact nguy hiểm hoặc dữ liệu cá nhân
+trong repo.
