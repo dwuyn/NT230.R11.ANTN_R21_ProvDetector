@@ -102,8 +102,10 @@
 
 ## 5. Construct validity
 
-- Provenance schema has no memory/registry/command-line edges; memory-only
-  attacks are invisible (missing-telemetry FNs).
+- The PKU-ASAL ETW traces contain no memory or registry events, so the graph
+  has no such edges and memory-only attacks are invisible (missing-telemetry
+  FNs). Command lines exist in ETW but are kept only as instance metadata for
+  error analysis; they are not used in paths or embeddings.
 - Graph expansion depth 2 and edge cap 40k are engineering choices that may
   cut long chains or huge benign families.
 - Path enumeration is time-ordered and beam-bounded; top-K is exact for

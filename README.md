@@ -156,7 +156,7 @@ Ubuntu đã parse với nhãn heuristic từ annotation gốc; chưa dùng cho m
 - `docs/limitations.md`, `docs/error-analysis.md`, `experiments/results/error-analysis-*.md` — hạng mục 4.
 - `experiments/results/main-table.md`, `ablation.md`, `robustness.md`, `confusion-matrices.md`, `seed-variance.md`, `signal-noise.md`, `path-sanity.md` — bảng kết quả.
 - `docs/report.md` — báo cáo tổng hợp 5 hạng mục rubric.
-- `slides/slides.md` — slide 15 trang (Marp), hướng dẫn render trong `slides/README.md`.
+- `slides/slides.md` — slide 19 trang (Marp), bản xuất `slides.pdf`/`slides.pptx`, hướng dẫn build trong `slides/README.md`.
 - `docs/requirements-audit.md` — đối chiếu đề bài/rubric và danh sách gap.
 - `docs/venue-note.md` — NDSS 2020 vs đề "NDSS 2025".
 

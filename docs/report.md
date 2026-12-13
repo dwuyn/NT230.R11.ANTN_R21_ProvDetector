@@ -74,8 +74,10 @@ thả binary riêng và chạy trong process hợp pháp, nên file-based AV / s
 | `CONNECT` | process → socket |
 
 Chỉ process là edge source; `Process/Stop` đóng lifetime, không tạo edge.
-Schema không có memory, registry, command-line argument, DNS hay IPC — đây là
-giới hạn telemetry được phân tích ở `docs/limitations.md`.
+Graph không có memory, registry, DNS hay IPC (trace ETW không có event loại
+này); command line có trong ETW nhưng chỉ giữ ở metadata instance cho error
+analysis, không đưa vào path/embedding. Đây là giới hạn telemetry được phân
+tích ở `docs/limitations.md`.
 
 ### 2.3. TTP → provenance
 
@@ -453,7 +455,7 @@ train path và 46k test path.
 
 ### 5.9. Threats to validity
 
-- **Construct:** schema thiếu memory/registry/command-line; graph depth 2 và
+- **Construct:** graph không có memory/registry, không dùng command-line; graph depth 2 và
   edge cap 40k là lựa chọn kỹ thuật.
 - **Internal:** threshold và K hiệu chuẩn trên benign validation cùng dataset;
   W10 MSec không đơn điệu; path selection beam-bounded.

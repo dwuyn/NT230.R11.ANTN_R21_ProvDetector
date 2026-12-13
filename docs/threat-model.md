@@ -39,8 +39,10 @@ ProvDetector chỉ dùng 3 entity và 5 quan hệ [1, Table I]:
 
 - **Memory**: injection thuần (ghi vào RAM process khác) không sinh edge; chỉ
   lộ gián tiếp qua hành vi sau đó của process nạn nhân [1, §I].
-- **Registry**, **command-line arguments**, **DNS**, IPC/shared memory, side
-  channel — ngoài schema [1, §IV-A].
+- **Registry**, DNS, IPC/shared memory, side channel: không có event tương
+  ứng trong trace ETW của PKU-ASAL [1, §IV-A].
+- **Command-line arguments** có trong ETW nhưng chỉ giữ ở metadata instance
+  cho error analysis, không đưa vào graph/path/embedding.
 - Hệ quả: một số tấn công memory-only là **missing-telemetry** — không thể
   phát hiện về nguyên tắc bởi pipeline này.
 
@@ -60,7 +62,7 @@ flowchart TD
     CP --> DET[ProvDetector<br/>regularity + doc2vec + LOF]
     DET --> ALERT[Cảnh báo process bị chiếm]
 
-    PG -->|KHÔNG thấy| MISS[Memory, registry,<br/>command-line args, DNS]
+    PG -->|KHÔNG thấy| MISS[Memory, registry, DNS;<br/>command-line không dùng]
     MISS --> LIM[Giới hạn & FP<br/>admin script, updater, macro hợp lệ]
 ```
 
