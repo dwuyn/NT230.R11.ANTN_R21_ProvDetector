@@ -1,10 +1,13 @@
-"""Render the charts used in slides.md into slides/img/.
+"""Render the charts and the concept map used in slides.md into slides/img/.
 
 Main-table numbers are read from experiments/results/*.json; seed-variance and
-noise numbers are copied from seed-variance.md and robustness.md.
+noise numbers are copied from seed-variance.md and robustness.md. The concept
+map mirrors the mermaid diagram in docs/threat-model.md §2bis, drawn as SVG
+because mermaid-cli does not run reliably under the local Chromium.
 """
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
 
@@ -86,9 +89,96 @@ def noise_chart() -> None:
     fig.savefig(OUT / "noise.png", dpi=160, transparent=True)
     plt.close(fig)
 
+# Concept map: same nodes and edges as docs/threat-model.md §2bis.
+STYLE = {
+    "threat": ("#fdf1ef", "#c0392b", "#1c2530"),
+    "core": ("#1f3a5f", "#1f3a5f", "#ffffff"),
+    "plain": ("#eef2f7", "#1f3a5f", "#1c2530"),
+    "gap": ("#fff6ee", "#e8833a", "#1c2530"),
+}
+# id: (x, y, w, h, style, lines); first line is bold
+NODES = {
+    "SM": (20, 262, 240, 116, "threat", ["Stealthy malware", "giả mạo / lạm dụng", "process tin cậy"]),
+    "T1": (400, 20, 260, 64, "threat", ["Memory injection", "hollowing / DLL / thread"]),
+    "T2": (400, 100, 260, 64, "threat", ["Office macro, DDE,", "PowerShell"]),
+    "T3": (400, 180, 260, 64, "threat", ["LOLBin: certutil,", "rundll32, mshta, wmic"]),
+    "AV": (400, 260, 260, 64, "threat", ["File AV / whitelist", "không thấy payload"]),
+    "OS": (400, 400, 260, 64, "plain", ["OS kernel / ETW"]),
+    "PG": (720, 400, 240, 64, "core", ["Provenance graph", "process – file – socket"]),
+    "P": (1030, 400, 240, 64, "plain", ["Process bị chiếm", "graph phần lớn benign"]),
+    "CP": (1350, 400, 240, 64, "plain", ["Causal path hiếm", "(marginal deviation)"]),
+    "DET": (1350, 226, 240, 84, "core", ["ProvDetector", "regularity + doc2vec", "+ LOF"]),
+    "AL": (1350, 70, 240, 64, "core", ["Cảnh báo", "process bị chiếm"]),
+    "MISS": (720, 540, 260, 84, "gap", ["Điểm mù telemetry", "memory, registry, DNS;", "command-line không dùng"]),
+    "LIM": (1040, 540, 300, 84, "gap", ["Giới hạn & FP", "admin script, updater,", "macro hợp lệ"]),
+}
+# (from point, to point, label, label position)
+EDGES = [
+    ((260, 320), (400, 52), "injection", (330, 182)),
+    ((260, 320), (400, 132), "script / fileless", (330, 222)),
+    ((260, 320), (400, 212), "LOLBin", (330, 262)),
+    ((260, 320), (400, 292), "né", (330, 302)),
+    ((260, 320), (400, 432), "vẫn chạm", (330, 372)),
+    ((660, 432), (720, 432), "", None),
+    ((960, 432), (1030, 432), "", None),
+    ((1270, 432), (1350, 432), "vài path hiếm", (1310, 392)),
+    ((1470, 400), (1470, 310), "", None),
+    ((1470, 226), (1470, 134), "", None),
+    ((840, 464), (840, 540), "KHÔNG thấy", (840, 508)),
+    ((980, 582), (1040, 582), "", None),
+]
+
+
+def concept_map() -> None:
+    font = "Noto Sans, DejaVu Sans, sans-serif"
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 636" width="1610" height="636">',
+        (
+            '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+            'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker></defs>'
+        ),
+        f'<g font-family="{font}">',
+    ]
+    for (x1, y1), (x2, y2), _, _ in EDGES:
+        out.append(
+            f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#5b6675" '
+            'stroke-width="2" marker-end="url(#a)"/>'
+        )
+    for _, _, label, pos in EDGES:
+        if label and pos:
+            out.append(
+                f'<text x="{pos[0]}" y="{pos[1]}" font-size="17" font-style="italic" fill="#5b6675" '
+                'text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">'
+                f"{html.escape(label)}</text>"
+            )
+    for x, y, w, h, style, lines in NODES.values():
+        fill, stroke, color = STYLE[style]
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="2"/>'
+        )
+        step = 22
+        top = y + h / 2 - (len(lines) - 1) * step / 2 + 6
+        for i, line in enumerate(lines):
+            weight = "700" if i == 0 else "400"
+            size = 21 if i == 0 else 17
+            out.append(
+                f'<text x="{x + w / 2}" y="{top + i * step}" font-size="{size}" font-weight="{weight}" '
+                f'fill="{color}" text-anchor="middle">{html.escape(line)}</text>'
+            )
+    legend = [("threat", "Hành vi tấn công"), ("core", "Pipeline phát hiện"), ("gap", "Điểm mù / giới hạn")]
+    for i, (style, text) in enumerate(legend):
+        fill, stroke, _ = STYLE[style]
+        y = 40 + i * 38
+        out.append(f'<rect x="760" y="{y}" width="30" height="22" rx="5" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+        out.append(f'<text x="802" y="{y + 17}" font-size="19" fill="#1c2530">{text}</text>')
+    out.append("</g></svg>")
+    (OUT / "concept-map.svg").write_text("\n".join(out), encoding="utf-8")
+
 
 if __name__ == "__main__":
     main_chart()
     seed_chart()
     noise_chart()
-    print("wrote", sorted(p.name for p in OUT.glob("*.png")))
+    concept_map()
+    print("wrote", sorted(p.name for p in OUT.iterdir()))

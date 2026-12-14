@@ -107,7 +107,7 @@ lặp lại, baseline, kết quả detection/overhead, case study trace, đánh 
 ## 4. Việc còn lại
 
 1. [x] `docs/report.md` theo đúng 5 hạng mục + bảng cross-ref artifact.
-2. [x] `slides/slides.md` 19 slide (PDF/PPTX đã xuất) + hướng dẫn build.
+2. [x] `slides/slides.md` 20 slide chính + 2 phụ lục, có speaker note (PDF/PPTX đã xuất) + hướng dẫn build.
 3. [x] Container (`Dockerfile`, `.dockerignore`) — build + 18 test pass.
 4. [x] Temporal W10 đã chạy local: split ordered; ProvDetector F1 0.652 /
    AUROC 0.750, frequency-only F1 0.866 / AUROC 0.865.

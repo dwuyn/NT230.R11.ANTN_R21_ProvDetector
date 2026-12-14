@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 636" width="1610" height="636">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker></defs>
+<g font-family="Noto Sans, DejaVu Sans, sans-serif">
+<line x1="260" y1="320" x2="400" y2="52" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="320" x2="400" y2="132" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="320" x2="400" y2="212" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="320" x2="400" y2="292" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="320" x2="400" y2="432" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="660" y1="432" x2="720" y2="432" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="960" y1="432" x2="1030" y2="432" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1270" y1="432" x2="1350" y2="432" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1470" y1="400" x2="1470" y2="310" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1470" y1="226" x2="1470" y2="134" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="840" y1="464" x2="840" y2="540" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<line x1="980" y1="582" x2="1040" y2="582" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<text x="330" y="182" font-size="17" font-style="italic" fill="#5b6675" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">injection</text>
+<text x="330" y="222" font-size="17" font-style="italic" fill="#5b6675" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">script / fileless</text>
+<text x="330" y="262" font-size="17" font-style="italic" fill="#5b6675" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">LOLBin</text>
+<text x="330" y="302" font-size="17" font-style="italic" fill="#5b6675" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">né</text>
+<text x="330" y="372" font-size="17" font-style="italic" fill="#5b6675" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">vẫn chạm</text>
+<text x="1310" y="392" font-size="17" font-style="italic" fill="#5b6675" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">vài path hiếm</text>
+<text x="840" y="508" font-size="17" font-style="italic" fill="#5b6675" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">KHÔNG thấy</text>
+<rect x="20" y="262" width="240" height="116" rx="10" fill="#fdf1ef" stroke="#c0392b" stroke-width="2"/>
+<text x="140.0" y="304.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">Stealthy malware</text>
+<text x="140.0" y="326.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">giả mạo / lạm dụng</text>
+<text x="140.0" y="348.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">process tin cậy</text>
+<rect x="400" y="20" width="260" height="64" rx="10" fill="#fdf1ef" stroke="#c0392b" stroke-width="2"/>
+<text x="530.0" y="47.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">Memory injection</text>
+<text x="530.0" y="69.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">hollowing / DLL / thread</text>
+<rect x="400" y="100" width="260" height="64" rx="10" fill="#fdf1ef" stroke="#c0392b" stroke-width="2"/>
+<text x="530.0" y="127.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">Office macro, DDE,</text>
+<text x="530.0" y="149.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">PowerShell</text>
+<rect x="400" y="180" width="260" height="64" rx="10" fill="#fdf1ef" stroke="#c0392b" stroke-width="2"/>
+<text x="530.0" y="207.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">LOLBin: certutil,</text>
+<text x="530.0" y="229.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">rundll32, mshta, wmic</text>
+<rect x="400" y="260" width="260" height="64" rx="10" fill="#fdf1ef" stroke="#c0392b" stroke-width="2"/>
+<text x="530.0" y="287.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">File AV / whitelist</text>
+<text x="530.0" y="309.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">không thấy payload</text>
+<rect x="400" y="400" width="260" height="64" rx="10" fill="#eef2f7" stroke="#1f3a5f" stroke-width="2"/>
+<text x="530.0" y="438.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">OS kernel / ETW</text>
+<rect x="720" y="400" width="240" height="64" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/>
+<text x="840.0" y="427.0" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">Provenance graph</text>
+<text x="840.0" y="449.0" font-size="17" font-weight="400" fill="#ffffff" text-anchor="middle">process – file – socket</text>
+<rect x="1030" y="400" width="240" height="64" rx="10" fill="#eef2f7" stroke="#1f3a5f" stroke-width="2"/>
+<text x="1150.0" y="427.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">Process bị chiếm</text>
+<text x="1150.0" y="449.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">graph phần lớn benign</text>
+<rect x="1350" y="400" width="240" height="64" rx="10" fill="#eef2f7" stroke="#1f3a5f" stroke-width="2"/>
+<text x="1470.0" y="427.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">Causal path hiếm</text>
+<text x="1470.0" y="449.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">(marginal deviation)</text>
+<rect x="1350" y="226" width="240" height="84" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/>
+<text x="1470.0" y="252.0" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">ProvDetector</text>
+<text x="1470.0" y="274.0" font-size="17" font-weight="400" fill="#ffffff" text-anchor="middle">regularity + doc2vec</text>
+<text x="1470.0" y="296.0" font-size="17" font-weight="400" fill="#ffffff" text-anchor="middle">+ LOF</text>
+<rect x="1350" y="70" width="240" height="64" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/>
+<text x="1470.0" y="97.0" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">Cảnh báo</text>
+<text x="1470.0" y="119.0" font-size="17" font-weight="400" fill="#ffffff" text-anchor="middle">process bị chiếm</text>
+<rect x="720" y="540" width="260" height="84" rx="10" fill="#fff6ee" stroke="#e8833a" stroke-width="2"/>
+<text x="850.0" y="566.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">Điểm mù telemetry</text>
+<text x="850.0" y="588.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">memory, registry, DNS;</text>
+<text x="850.0" y="610.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">command-line không dùng</text>
+<rect x="1040" y="540" width="300" height="84" rx="10" fill="#fff6ee" stroke="#e8833a" stroke-width="2"/>
+<text x="1190.0" y="566.0" font-size="21" font-weight="700" fill="#1c2530" text-anchor="middle">Giới hạn &amp; FP</text>
+<text x="1190.0" y="588.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">admin script, updater,</text>
+<text x="1190.0" y="610.0" font-size="17" font-weight="400" fill="#1c2530" text-anchor="middle">macro hợp lệ</text>
+<rect x="760" y="40" width="30" height="22" rx="5" fill="#fdf1ef" stroke="#c0392b" stroke-width="2"/>
+<text x="802" y="57" font-size="19" fill="#1c2530">Hành vi tấn công</text>
+<rect x="760" y="78" width="30" height="22" rx="5" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/>
+<text x="802" y="95" font-size="19" fill="#1c2530">Pipeline phát hiện</text>
+<rect x="760" y="116" width="30" height="22" rx="5" fill="#fff6ee" stroke="#e8833a" stroke-width="2"/>
+<text x="802" y="133" font-size="19" fill="#1c2530">Điểm mù / giới hạn</text>
+</g></svg>
